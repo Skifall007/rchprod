@@ -77,65 +77,94 @@ const Home: React.FC = () => {
       </section>
 
       {/* Clients Section */}
-      <section className="py-24 px-6 md:px-12">
+      <section className="py-24 px-6 md:px-12 overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl font-serif mb-16">Ils me font confiance</h2>
-          <div className="flex flex-wrap items-center justify-center gap-12 md:gap-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="grayscale hover:grayscale-0 transition-all duration-500 opacity-60 hover:opacity-100"
+          <div className="overflow-hidden relative">
+            <div
+              className="flex items-center animate-scroll w-max"
+              style={{ ['--logo-scroll-duration' as any]: '36s' }}
             >
-              <img src="/images/logo_les_clefs_dor.png" alt="Les Clefs d'Or" className="h-16 md:h-20 w-auto" />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="grayscale hover:grayscale-0 transition-all duration-500 opacity-60 hover:opacity-100"
-            >
-              <img src="/images/logo_maison_morgan_kirch.png" alt="Maison Morgan Kirch" className="h-16 md:h-20 w-auto" />
-            </motion.div>
+              <div className="flex flex-nowrap items-center gap-12 md:gap-16">
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_les_clefs_dor.png" alt="Les Clefs d'Or" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/Logo-Miss-Rhone-Alpes.png" alt="Miss Rhône-Alpes" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_lettres_blanches.png" alt="Logo Lettres Blanches" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logoborda.webp" alt="Borda" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo-marron.png" alt="Logo Marron" className="h-8 md:h-10 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_cropped.webp" alt="Logo Cropped" className="h-12 md:h-16 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_lettres_blanches_2.png" alt="Lettres Blanches 2" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+              </div>
+              <div className="flex flex-nowrap items-center gap-12 md:gap-16 ml-12 md:ml-16" aria-hidden="true">
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_les_clefs_dor.png" alt="" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/Logo-Miss-Rhone-Alpes.png" alt="" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_lettres_blanches.png" alt="" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logoborda.webp" alt="" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo-marron.png" alt="" className="h-8 md:h-10 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_cropped.webp" alt="" className="h-12 md:h-16 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+                <div className="flex-shrink-0">
+                  <img src="/images/logo_lettres_blanches_2.png" alt="" className="h-20 md:h-24 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
        {/* Testimonials */}
-       <section className="py-24 px-6 md:px-12 overflow-hidden">
+       <section className="py-24 px-6 md:px-12">
             <div className="max-w-7xl mx-auto">
             <div className="mb-12 text-center">
                 <h2 className="text-4xl md:text-6xl font-serif mb-2">Avis clients</h2>
-                <a href="https://share.google/vshM7cCGiINZjlXbZ" target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline uppercase tracking-widest">Consulter tous les avis Google →</a>
             </div>
-            <div className="overflow-hidden">
-                <motion.div
-                  className="flex gap-6 pb-4"
-                  animate={{ x: [0, -2000] }}
-                  transition={{
-                    duration: 30,
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                >
-                    {[...testimonials, ...testimonials].map((t, i) => (
-                        <div 
-                            key={i}
-                            className="flex-shrink-0 w-full md:w-96 bg-white/5 p-8 border border-white/10 hover:border-accent/50 transition-colors duration-300"
-                        >
-                            <p className="font-serif text-base italic mb-6 line-clamp-4 leading-relaxed">"{t.text}"</p>
-                            <div className="border-t border-white/10 pt-4">
-                                <p className="font-bold text-sm">{t.name}</p>
-                                {(t.role || t.company) && (
-                                    <p className="text-xs text-secondary uppercase tracking-wider mt-1">{t.role && t.company ? `${t.role} ${t.company}` : t.company || t.role}</p>
-                                )}
-                            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {testimonials.map((t, i) => (
+                    <motion.div 
+                        key={i}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: i * 0.1 }}
+                        className="bg-white/5 p-8 border border-white/10 hover:border-accent/50 transition-colors duration-300"
+                    >
+                        <p className="font-serif text-base italic mb-6 leading-relaxed">"{t.text}"</p>
+                        <div className="border-t border-white/10 pt-4">
+                            <p className="font-bold text-sm">{t.name}</p>
+                            {(t.role || t.company) && (
+                                <p className="text-xs text-secondary uppercase tracking-wider mt-1">{t.role && t.company ? `${t.role} ${t.company}` : t.company || t.role}</p>
+                            )}
                         </div>
-                    ))}
-                </motion.div>
+                    </motion.div>
+                ))}
             </div>
+              <div className="mt-10 text-center">
+                <a href="https://share.google/vshM7cCGiINZjlXbZ" target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline uppercase tracking-widest">Consulter tous les avis Google →</a>
+              </div>
             </div>
        </section>
 

@@ -49,6 +49,18 @@
         background-color: #0040ff;
         color: #ffffff;
       }
+
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+      .animate-scroll {
+        animation-name: scroll;
+        animation-duration: var(--logo-scroll-duration, 36s);
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
     </style>
   <script type="importmap">
 {
