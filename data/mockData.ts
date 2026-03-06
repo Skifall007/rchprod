@@ -6,15 +6,25 @@ export const projects: Project[] = [
     title: 'Neon Drifter',
     year: '2024',
     client: 'Porsche',
+    director: 'Côme Guesclin',
     category: 'Publicite',
+    shortDescription: "Spot publicitaire nerveux mettant en scène la nouvelle gamme électrique dans une ville dystopique.",
     description: "Un spot publicitaire nerveux mettant en scene la nouvelle gamme electrique dans une ville dystopique au neon. L'objectif etait de marier heritage et futurisme.",
     roles: ['Realisateur', 'Chef operateur', 'Monteur'],
     coverImage: 'https://picsum.photos/id/1/1920/1080',
-    youtubeId: 'dQw4w9WgXcQ',
+    youtubeId: 'FbyWNAXJoJU',
     gallery: [
       'https://picsum.photos/id/2/800/600',
       'https://picsum.photos/id/3/800/600',
       'https://picsum.photos/id/4/800/600'
+    ],
+    award: 'Automotive Innovation Award',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Innovation visuelle et design futuriste impeccable.",
+        source: "Porsche Marketing Team"
+      }
     ]
   },
   {
@@ -22,14 +32,24 @@ export const projects: Project[] = [
     title: 'Echoes of Silence',
     year: '2023',
     client: 'Sony Music',
+    director: 'Côme Guesclin',
     category: 'Clip',
+    shortDescription: "Un voyage visuel abstrait explorant le deuil et l'acceptation à travers la danse.",
     description: "Un voyage visuel abstrait explorant le deuil et l'acceptation a travers la danse et des compositions architecturales tranchantes.",
     roles: ['Realisateur', 'Etalonneur'],
     coverImage: 'https://picsum.photos/id/10/1920/1080',
-    youtubeId: '9bZkp7q19f0',
+    youtubeId: '_QmTybI_Odc',
     gallery: [
       'https://picsum.photos/id/11/800/600',
       'https://picsum.photos/id/12/800/600'
+    ],
+    award: 'Best Music Video - Cannes Short Festival',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Émotion brute et direction artistique exceptionnelle.",
+        source: "Sony Music Creative Director"
+      }
     ]
   },
   {
@@ -37,7 +57,9 @@ export const projects: Project[] = [
     title: 'Urban Flow',
     year: '2024',
     client: 'Nike',
+    director: 'Côme Guesclin',
     category: 'Contenu de marque',
+    shortDescription: "Capturer l'énergie brute des coureurs urbains à Tokyo à l'aube.",
     description: "Capturer l'energie brute des coureurs urbains a Tokyo a l'aube. Coupes rapides, camera a l'epaule et design sonore authentique.",
     roles: ['Realisateur', 'Monteur'],
     coverImage: 'https://picsum.photos/id/20/1920/1080',
@@ -45,6 +67,14 @@ export const projects: Project[] = [
     gallery: [
       'https://picsum.photos/id/21/800/600',
       'https://picsum.photos/id/22/800/600'
+    ],
+    award: 'Spirit of Sport Recognition',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Authenticité et dynamisme captés avec précision.",
+        source: "Nike Sports Marketing"
+      }
     ]
   },
   {
@@ -52,7 +82,9 @@ export const projects: Project[] = [
     title: 'The Craftsman',
     year: '2022',
     client: 'Rolex',
+    director: 'Côme Guesclin',
     category: 'Documentaire',
+    shortDescription: "Un court documentaire calme et observateur sur un maître horloger.",
     description: "Un court documentaire calme et observateur sur un maitre horloger. Macro cinematographie et ambiances sonores ASMR.",
     roles: ['Chef operateur', 'Realisateur'],
     coverImage: 'https://picsum.photos/id/30/1920/1080',
@@ -60,6 +92,14 @@ export const projects: Project[] = [
     gallery: [
       'https://picsum.photos/id/31/800/600',
       'https://picsum.photos/id/32/800/600'
+    ],
+    award: 'Heritage Film Award - Berlin',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Excellence technique et respect du sujet.",
+        source: "Rolex Production"
+      }
     ]
   },
   {
@@ -67,7 +107,9 @@ export const projects: Project[] = [
     title: 'Midnight Sun',
     year: '2023',
     client: 'Visit Norway',
+    director: 'Côme Guesclin',
     category: 'Publicite',
+    shortDescription: "Campagne touristique promouvant les aurores boréales en conditions extrêmes.",
     description: "Campagne touristique promouvant les aurores boreales. Tourne sur place dans des conditions extremes.",
     roles: ['Realisateur', 'Pilote drone'],
     coverImage: 'https://picsum.photos/id/40/1920/1080',
@@ -75,6 +117,14 @@ export const projects: Project[] = [
     gallery: [
       'https://picsum.photos/id/41/800/600',
       'https://picsum.photos/id/42/800/600'
+    ],
+    award: 'Tourism Excellence Award',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Paysages époustouflants et storytelling captivant.",
+        source: "Visit Norway Board"
+      }
     ]
   },
   {
@@ -82,7 +132,9 @@ export const projects: Project[] = [
     title: 'September Issue',
     year: '2023',
     client: 'Vogue',
+    director: 'Côme Guesclin',
     category: 'Contenu de marque',
+    shortDescription: "Les coulisses du shooting de couverture avec élégance et rythme.",
     description: "Les coulisses du shooting de couverture. Mode, elegance et rythme.",
     roles: ['Monteur', 'Etalonneur'],
     coverImage: 'https://picsum.photos/id/50/1920/1080',
@@ -90,14 +142,24 @@ export const projects: Project[] = [
     gallery: [
       'https://picsum.photos/id/51/800/600',
       'https://picsum.photos/id/52/800/600'
+    ],
+    award: 'Fashion Film of the Year',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Cinématographie luxueuse et direction d'art irréprochable.",
+        source: "Vogue Editorial"
+      }
     ]
   },
-    {
+  {
     slug: 'tech-vision',
     title: 'Tech Vision',
     year: '2024',
     client: 'Samsung',
+    director: 'Côme Guesclin',
     category: 'Publicite',
+    shortDescription: "Reveal produit pour la nouvelle gamme pliable avec CGI et précision studio.",
     description: "Reveal produit pour la nouvelle gamme pliable. Integration CGI et eclairage studio propre.",
     roles: ['Realisateur'],
     coverImage: 'https://picsum.photos/id/60/1920/1080',
@@ -105,14 +167,24 @@ export const projects: Project[] = [
     gallery: [
       'https://picsum.photos/id/61/800/600',
       'https://picsum.photos/id/62/800/600'
+    ],
+    award: 'Tech Product Launch Excellence',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Innovation VFX et présentation produit paradigmatique.",
+        source: "Samsung Global Marketing"
+      }
     ]
   },
-    {
+  {
     slug: 'roots',
     title: 'Roots',
     year: '2022',
     client: 'Indie Artist',
+    director: 'Côme Guesclin',
     category: 'Clip',
+    shortDescription: "Clip narratif tourné en 16mm avec une approche cinématographique intemporelle.",
     description: "Clip narratif tourne en 16 mm.",
     roles: ['Realisateur', 'Chef operateur'],
     coverImage: 'https://picsum.photos/id/70/1920/1080',
@@ -120,6 +192,14 @@ export const projects: Project[] = [
     gallery: [
       'https://picsum.photos/id/71/800/600',
       'https://picsum.photos/id/72/800/600'
+    ],
+    award: 'Indie Film Recognition',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Authenticité du format 16mm et sensibilité narrative.",
+        source: "Indie Artist Collective"
+      }
     ]
   }
 ];

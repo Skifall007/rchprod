@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
 
 const Contact: React.FC = () => {
@@ -7,6 +7,14 @@ const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,19 +34,67 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="pt-32 px-6 md:px-12 min-h-screen grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24"
-    >
-      <div>
-        <h1 className="text-5xl md:text-7xl font-serif mb-8">Parlons</h1>
-        <p className="text-xl text-secondary font-light mb-12 max-w-md">
+    <>
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
+          >
+            <div className="flex flex-col items-center px-6">
+              <motion.div
+                className="text-4xl md:text-7xl font-serif font-bold text-accent text-center"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, ease: "easeOut" }}
+              >
+                Vous avez une idée en tête ?
+              </motion.div>
+              <motion.div 
+                className="w-0 h-[1px] bg-accent mt-4"
+                animate={{ width: "200px" }}
+                transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="pt-32 px-6 md:px-12 min-h-screen grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24"
+      >
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+      >
+        <motion.h1 
+          className="text-5xl md:text-7xl font-serif mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
+        >
+          Parlons
+        </motion.h1>
+        <motion.p 
+          className="text-xl text-secondary font-light mb-12 max-w-md"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
+        >
             Un projet en tete ? Vous cherchez un realisateur qui comprend votre vision ? Envoyez-moi un brief.
-        </p>
+        </motion.p>
 
-        <div className="space-y-8">
+        <motion.div 
+          className="space-y-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
+        >
             <div>
                 <span className="text-xs text-secondary uppercase tracking-widest block mb-2">Contact direct</span>
                 <div 
@@ -51,10 +107,15 @@ const Contact: React.FC = () => {
                     </span>
                 </div>
             </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      <div className="bg-surface p-8 md:p-12">
+      <motion.div 
+        className="bg-surface p-8 md:p-12"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
+      >
         {isSent ? (
             <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
                 <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-black">
@@ -108,8 +169,9 @@ const Contact: React.FC = () => {
                 </button>
             </form>
         )}
-      </div>
+      </motion.div>
     </motion.div>
+    </>
   );
 };
 

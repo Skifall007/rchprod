@@ -16,43 +16,78 @@ const Work: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-32 px-6 md:px-12 min-h-screen"
+      className="pt-32 px-6 md:px-16 min-h-screen"
     >
-      <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+      {/* Header Section */}
+      <div className="mb-24 md:mb-32">
         <div>
-            <h1 className="text-5xl md:text-7xl font-serif mb-4">Selection de projets</h1>
-            <p className="text-secondary max-w-md">Une collection de projets commerciaux et artistiques qui repoussent les limites du recit visuel.</p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1 }}
+            className="text-xs uppercase tracking-widest text-accent mb-4 font-light"
+          >
+            Projets phares
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-6xl md:text-8xl font-serif font-light mb-6 leading-tight max-w-4xl"
+          >
+            Selection de projets
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="text-lg text-secondary max-w-2xl leading-relaxed"
+          >
+            Une collection de projets commerciaux et artistiques qui repoussent les limites du récit visuel. Chaque projet raconte une histoire, chaque image porte une émotion.
+          </motion.p>
         </div>
-        
-        {/* Filter Bar */}
-        <div className="flex flex-wrap gap-4 mt-8 md:mt-0">
-            {categories.map(cat => (
-                <button
-                    key={cat}
-                    onClick={() => setFilter(cat)}
-                    className={`text-sm uppercase tracking-widest px-4 py-2 border transition-all duration-300 ${filter === cat ? 'border-accent text-accent' : 'border-white/10 text-secondary hover:border-white/30'}`}
-                >
-                    {cat}
-                </button>
-            ))}
+
+        {/* Filter Bar - Optional but kept for refinement */}
+        <div className="flex flex-wrap gap-3 mt-12">
+          {categories.map((cat, idx) => (
+            <motion.button
+              key={cat}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 + idx * 0.05 }}
+              onClick={() => setFilter(cat)}
+              className={`text-xs uppercase tracking-widest px-4 py-2 border transition-all duration-300 font-light ${
+                filter === cat 
+                  ? 'border-accent text-accent bg-accent/5' 
+                  : 'border-white/10 text-secondary hover:border-white/30'
+              }`}
+            >
+              {cat}
+            </motion.button>
+          ))}
         </div>
       </div>
 
+      {/* Projects Grid - Now single column for full-width layout */}
       <motion.div 
         layout
-        className="grid grid-cols-1 md:grid-cols-2 gap-12 gap-y-24"
+        className="space-y-0"
       >
         <AnimatePresence>
-            {filteredProjects.map((project, index) => (
-                <ProjectCard key={project.slug} project={project} index={index} />
-            ))}
+          {filteredProjects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
         </AnimatePresence>
       </motion.div>
       
       {filteredProjects.length === 0 && (
-          <div className="text-center py-24 text-secondary">
-              Aucun projet dans cette categorie.
-          </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-24 text-secondary"
+        >
+          Aucun projet dans cette category.
+        </motion.div>
       )}
     </motion.div>
   );

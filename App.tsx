@@ -14,20 +14,26 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Services from './pages/Services';
 
-const AnimatedRoutes: React.FC = () => {
+const AppContent: React.FC = () => {
   const location = useLocation();
+  const isHome = location.pathname === '/';
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/work" element={<Work />} />
-        <Route path="/project/:slug" element={<ProjectDetail />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </AnimatePresence>
+    <>
+      {!isHome && <Navbar />}
+      <main className="relative z-10">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/project/:slug" element={<ProjectDetail />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </AnimatePresence>
+      </main>
+    </>
   );
 };
 
@@ -54,10 +60,7 @@ const App: React.FC = () => {
                 <div className="hidden md:block">
                   <CustomCursor />
                 </div>
-                <Navbar />
-                <main className="relative z-10">
-                    <AnimatedRoutes />
-                </main>
+                <AppContent />
                 <Footer />
             </>
         )}

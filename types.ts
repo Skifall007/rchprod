@@ -3,12 +3,17 @@ export interface Project {
   title: string;
   year: string;
   client: string;
-  category: 'Commercial' | 'Music Video' | 'Documentary' | 'Brand Content';
+  director?: string;
+  category: 'Commercial' | 'Music Video' | 'Documentary' | 'Brand Content' | 'Publicite' | 'Clip' | 'Documentaire' | 'Contenu de marque';
   description: string;
+  shortDescription?: string;
   roles: string[];
   coverImage: string;
   youtubeId?: string;
   gallery: string[];
+  award?: string;
+  testimonials?: Array<{ text: string; source: string }>;
+  rating?: number;
 }
 
 export interface Service {

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Project } from '../types';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
@@ -10,42 +10,127 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const isEven = index % 2 === 0;
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative cursor-pointer"
+      className="w-full py-16 md:py-24 border-b border-white/5"
     >
       <Link to={`/project/${project.slug}`} className="block">
-        <div className="relative overflow-hidden aspect-video bg-surface mb-4">
-           {/* Image Overlay */}
-           <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-           
-           {/* Zoom Effect */}
-           <motion.img
-            src={project.coverImage}
-            alt={project.title}
-            className="w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105 grayscale group-hover:grayscale-0"
-          />
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center`}>
           
-          {/* Hover Reveal Button */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-             <div className="bg-accent text-background rounded-full p-4 transform scale-50 group-hover:scale-100 transition-transform duration-300">
-                <ArrowUpRight size={24} />
-             </div>
-          </div>
-        </div>
+          {/* Image Section */}
+          <motion.div
+            className={`relative overflow-hidden aspect-video group cursor-pointer ${!isEven ? 'md:order-2' : ''}`}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.3 }}
+          >
+            {/* Overlay Background Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 z-10" />
 
-        <div className="flex justify-between items-start border-b border-white/10 pb-4 group-hover:border-accent transition-colors duration-500">
-            <div>
-                <h3 className="text-xl md:text-2xl font-serif font-medium">{project.title}</h3>
-                <span className="text-xs text-secondary uppercase tracking-wider mt-1 block">{project.category} — {project.year}</span>
+            {/* Image with Zoom Effect */}
+            <motion.img
+              src={project.coverImage}
+              alt={project.title}
+              className="w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+
+            {/* Award/Badge */}
+            {project.award && (
+              <div className="absolute top-6 left-6 z-20">
+                <p className="text-xs uppercase tracking-wider text-white/70 font-light">
+                  {project.year} | {project.award}
+                </p>
+              </div>
+            )}
+
+            {/* Hover Button */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+              <div className="bg-accent text-background rounded-full p-4 transform scale-50 group-hover:scale-100 transition-transform duration-300">
+                <ArrowUpRight size={32} strokeWidth={1.5} />
+              </div>
             </div>
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-x-4 group-hover:translate-x-0">
-                <span className="text-accent text-sm font-medium">Voir le projet</span>
+          </motion.div>
+
+          {/* Content Section */}
+          <motion.div
+            className={`flex flex-col justify-start ${!isEven ? 'md:order-1' : ''}`}
+            initial={{ opacity: 0, x: isEven ? -20 : 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: index * 0.1 + 0.1 }}
+          >
+            {/* Category/Type */}
+            <div className="mb-4">
+              <span className="text-xs uppercase tracking-wider text-accent font-light">
+                {project.category}
+              </span>
             </div>
+
+            {/* Title */}
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-light mb-6 leading-tight">
+              {project.title}
+            </h2>
+
+            {/* Director/Client Info */}
+            {project.director && (
+              <div className="mb-4">
+                <p className="text-sm text-secondary uppercase tracking-wider font-light">
+                  Director: {project.director}
+                </p>
+              </div>
+            )}
+
+            {/* Client */}
+            <div className="mb-8">
+              <p className="text-sm text-secondary uppercase tracking-wider font-light">
+                Client: {project.client}
+              </p>
+            </div>
+
+            {/* Description / Testimonials Section */}
+            <div className="space-y-6 mb-8">
+              {/* Main Description */}
+              <p className="text-base text-secondary leading-relaxed max-w-lg">
+                {project.shortDescription || project.description}
+              </p>
+
+              {/* Testimonials / Reviews */}
+              {project.testimonials && project.testimonials.map((testimonial, idx) => (
+                <div key={idx} className="space-y-2">
+                  {project.rating && (
+                    <div className="flex gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          size={16}
+                          className={i < project.rating! ? 'fill-accent text-accent' : 'text-white/20'}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <p className="text-sm text-secondary italic">{testimonial.text}</p>
+                  <p className="text-xs text-secondary/60 uppercase tracking-wider">
+                    {testimonial.source}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Explore Button */}
+            <div className="inline-flex items-center gap-3 group">
+              <span className="text-sm uppercase tracking-widest font-light text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                Explore
+              </span>
+              <div className="text-accent text-xl transform group-hover:translate-x-1 transition-transform duration-300">
+                ↳
+              </div>
+            </div>
+          </motion.div>
         </div>
       </Link>
     </motion.div>
