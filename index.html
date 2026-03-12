@@ -61,6 +61,86 @@
         animation-timing-function: linear;
         animation-iteration-count: infinite;
       }
+
+      /* Accessibility: Disable animations for users who prefer reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        /* Disable specific animations for feedback section */
+        .feedback-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: blur(0) !important;
+        }
+
+        .feedback-card-inner:hover {
+          transform: none !important;
+        }
+
+        /* Stop horizontal scroll animation */
+        [style*="animate"] {
+          animation: none !important;
+        }
+      }
+
+      /* ========================================
+         WEBFLOW-STYLE TESTIMONIALS ANIMATIONS
+         ======================================== */
+
+      /* Initial hidden state for reveal elements */
+      .feedback-reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Visible state when scrolled into view */
+      .feedback-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Stagger delay for cards */
+      .feedback-card {
+        transition-delay: var(--delay, 0ms);
+      }
+
+      /* Card hover effect */
+      .feedback-card-inner {
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .feedback-card-inner:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      /* ========================================
+         SECTION REVEAL ANIMATIONS
+         ======================================== */
+
+      /* Initial hidden state for generic sections */
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--delay, 0ms);
+      }
+
+      /* Visible state when scrolled into view */
+      .reveal-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
     </style>
   <script type="importmap">
 {

@@ -1,8 +1,33 @@
-  import React from 'react';
+  import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { services } from '../data/mockData';
+  import { services as fallbackServices } from '../data/mockData';
+  import { fetchServices } from '../data/supabaseData';
+  import { Service } from '../types';
 
 const Services: React.FC = () => {
+    const [services, setServices] = useState<Service[]>(fallbackServices);
+
+    useEffect(() => {
+      let isMounted = true;
+
+      const loadServices = async () => {
+        try {
+          const data = await fetchServices();
+          if (isMounted && data.length > 0) {
+            setServices(data);
+          }
+        } catch (error) {
+          console.warn('Falling back to local services data:', error);
+        }
+      };
+
+      loadServices();
+
+      return () => {
+        isMounted = false;
+      };
+    }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}

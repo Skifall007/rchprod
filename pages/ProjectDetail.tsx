@@ -1,12 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
-import { projects } from '../data/mockData';
+import { projects as fallbackProjects } from '../data/mockData';
+import { fetchProjects } from '../data/supabaseData';
+import { Project } from '../types';
 
 const ProjectDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-    const orderedProjects = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
+        const [activeTab, setActiveTab] = useState<'avis'>('avis');
+        const [projects, setProjects] = useState<Project[]>(fallbackProjects);
+        const [loadingProjects, setLoadingProjects] = useState(true);
+        const orderedProjects = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
     const project = orderedProjects.find(p => p.slug === slug);
     const currentIndex = project ? orderedProjects.findIndex(p => p.slug === project.slug) : -1;
     const prevProject = currentIndex > 0 ? orderedProjects[currentIndex - 1] : undefined;
@@ -18,7 +23,36 @@ const ProjectDetail: React.FC = () => {
     window.scrollTo(0, 0);
   }, [slug]);
 
-    if (!project) {
+    useEffect(() => {
+        let isMounted = true;
+
+        const loadProjects = async () => {
+            try {
+                const data = await fetchProjects();
+                if (isMounted && data.length > 0) {
+                    setProjects(data);
+                }
+            } catch (error) {
+                console.warn('Falling back to local projects data:', error);
+            } finally {
+                if (isMounted) {
+                    setLoadingProjects(false);
+                }
+            }
+        };
+
+        loadProjects();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+        if (loadingProjects && !project) {
+                return <div className="h-screen flex items-center justify-center">Chargement du projet...</div>;
+        }
+
+        if (!project) {
         return <div className="h-screen flex items-center justify-center">Projet introuvable</div>;
     }
 
@@ -29,7 +63,7 @@ const ProjectDetail: React.FC = () => {
       exit={{ opacity: 0 }}
       className="min-h-screen"
     >
-            {/* Hero Video */}
+            {/* Hero Visual */}
             <div className="w-full relative bg-surface">
                 {project.youtubeId ? (
                     <div className="relative w-full aspect-video">
@@ -71,19 +105,44 @@ const ProjectDetail: React.FC = () => {
                     <span className="text-xs text-secondary uppercase tracking-widest block mb-2">Annee</span>
                     <span className="text-lg font-serif">{project.year}</span>
                 </div>
-                 <div>
-                    <span className="text-xs text-secondary uppercase tracking-widest block mb-2">Role</span>
-                    <div className="flex flex-wrap gap-2">
-                        {project.roles.map(r => (
-                            <span key={r} className="text-sm border border-white/20 px-2 py-1 rounded-full">{r}</span>
-                        ))}
-                    </div>
-                </div>
             </div>
         </div>
 
+        {project.youtubeId && (
+            <div className="mb-24">
+                <div className="mb-8 bg-transparent">
+                    <div className="px-0 pt-0">
+                        <button
+                            type="button"
+                            className="pb-3 px-1 text-base md:text-lg uppercase tracking-wider text-accent"
+                        >
+                            Realisation
+                        </button>
+                    </div>
+                    <div className="px-0 py-4 md:py-6">
+                        <p className="text-base md:text-lg leading-relaxed text-primary/90">
+                            {project.realisation || 'Ajoute un texte de realisation dans data/mockData.ts avec le champ realisation pour ce projet.'}
+                        </p>
+                    </div>
+                    <div className="w-full border-b border-white" />
+                </div>
+
+                <div className="w-full max-w-5xl mx-auto aspect-video overflow-hidden border border-white/10 bg-black">
+                    <iframe
+                        className="w-full h-full"
+                        src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}?rel=0&modestbranding=1&playsinline=1`}
+                        title={`Video YouTube ${project.title}`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                    />
+                </div>
+            </div>
+        )}
+
         {/* Gallery */}
-        <div className="space-y-12 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {project.gallery.map((img, idx) => (
                 <motion.div 
                     key={idx}
@@ -92,9 +151,43 @@ const ProjectDetail: React.FC = () => {
                     viewport={{ once: true, margin: "-10%" }}
                     transition={{ duration: 0.8 }}
                 >
-                    <img src={img} alt={`Galerie ${idx}`} className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+                    <img
+                        src={img}
+                        alt={`Galerie ${idx + 1}`}
+                        className="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                    />
                 </motion.div>
             ))}
+        </div>
+
+        {/* Client Review Tab */}
+        <div className="mb-24 border border-white/10 bg-white/[0.02]">
+            <div className="border-b border-white/10 px-4 md:px-6 pt-4">
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('avis')}
+                    className={`pb-3 px-1 text-xs uppercase tracking-widest transition-colors ${
+                        activeTab === 'avis' ? 'text-accent border-b border-accent' : 'text-secondary'
+                    }`}
+                >
+                    Avis client
+                </button>
+            </div>
+
+            <div className="px-4 md:px-6 py-6 md:py-8">
+                {activeTab === 'avis' && project.testimonials && project.testimonials.length > 0 ? (
+                    <div className="space-y-3">
+                        <p className="text-lg md:text-xl leading-relaxed text-primary/90 italic">
+                            "{project.testimonials[0].text}"
+                        </p>
+                        <p className="text-xs uppercase tracking-widest text-secondary">
+                            {project.testimonials[0].source}
+                        </p>
+                    </div>
+                ) : (
+                    <p className="text-secondary">Aucun avis client pour ce projet.</p>
+                )}
+            </div>
         </div>
 
                 {/* Project Navigation */}

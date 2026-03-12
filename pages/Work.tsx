@@ -1,11 +1,35 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { projects } from '../data/mockData';
+import { projects as fallbackProjects } from '../data/mockData';
+import { fetchProjects } from '../data/supabaseData';
 import ProjectCard from '../components/ProjectCard';
+import { Project } from '../types';
 
 const Work: React.FC = () => {
   const [filter, setFilter] = useState('Tous');
+  const [projects, setProjects] = useState<Project[]>(fallbackProjects);
   const categories = ['Tous', 'Publicite', 'Clip', 'Documentaire', 'Contenu de marque'];
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadProjects = async () => {
+      try {
+        const data = await fetchProjects();
+        if (isMounted && data.length > 0) {
+          setProjects(data);
+        }
+      } catch (error) {
+        console.warn('Falling back to local projects data:', error);
+      }
+    };
+
+    loadProjects();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const filteredProjects = filter === 'Tous' 
     ? projects 

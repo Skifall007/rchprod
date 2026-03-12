@@ -6,6 +6,7 @@ export interface Project {
   director?: string;
   category: 'Commercial' | 'Music Video' | 'Documentary' | 'Brand Content' | 'Publicite' | 'Clip' | 'Documentaire' | 'Contenu de marque';
   description: string;
+  realisation?: string;
   shortDescription?: string;
   roles: string[];
   coverImage: string;

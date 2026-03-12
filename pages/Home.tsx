@@ -1,9 +1,17 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  MotionValue,
+} from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, Menu, X, ChevronDown } from 'lucide-react';
 import AnimatedText from '../components/AnimatedText';
-import { projects, testimonials } from '../data/mockData';
+import { projects as fallbackProjects, testimonials as fallbackTestimonials } from '../data/mockData';
+import { fetchProjects, fetchTestimonials } from '../data/supabaseData';
+import { Project, Testimonial } from '../types';
 
 type ClientLogo = {
   src: string;
@@ -14,15 +22,20 @@ type ClientLogo = {
 type TrustedByLogoItemProps = {
   logo: ClientLogo;
   index: number;
+  scrollProgress: MotionValue<number>;
 };
 
-const TrustedByLogoItem: React.FC<TrustedByLogoItemProps> = ({ logo, index }) => {
+const TrustedByLogoItem: React.FC<TrustedByLogoItemProps> = ({ logo, index, scrollProgress }) => {
+  const logoScale = useTransform(scrollProgress, [0.2, 0.5, 0.8], [0.68, 1, 1.3]);
+  const logoY = useTransform(scrollProgress, [0.2, 0.8], [34, -34]);
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.92 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ scale: logoScale, y: logoY }}
       className="flex items-center justify-center w-full will-change-transform"
     >
       <img
@@ -44,7 +57,18 @@ const Home: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hoveredLetterDesktop, setHoveredLetterDesktop] = useState<number | null>(null);
   const [hoveredLetterMobile, setHoveredLetterMobile] = useState<number | null>(null);
+  const [activeLatestProjectIndex, setActiveLatestProjectIndex] = useState(0);
+  const [projectsData, setProjectsData] = useState<Project[]>(fallbackProjects);
+  const [testimonialsData, setTestimonialsData] = useState<Testimonial[]>(fallbackTestimonials);
   const fallbackProjectImage = '/images/portrait.jpg';
+  const logosSectionRef = useRef<HTMLElement | null>(null);
+  const feedbackSectionRef = useRef<HTMLElement | null>(null);
+  const cameraRevealRef = useRef<HTMLElement | null>(null);
+  const ctaRevealRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: logosScrollProgress } = useScroll({
+    target: logosSectionRef,
+    offset: ['start 80%', 'end 20%'],
+  });
 
   const navLinks = [
     { name: 'Projets', path: '/work' },
@@ -65,108 +89,131 @@ const Home: React.FC = () => {
 
   const trustedByLogos = clientLogos;
 
-  const latestProjects = [
-    {
-      name: 'NOVABRAND',
-      services: 'Brand Strategy • Visual Identity System',
-      image: projects[0]?.coverImage || fallbackProjectImage,
-      squareImage: projects[0]?.gallery?.[0] || projects[0]?.coverImage || fallbackProjectImage,
-      slug: projects[0]?.slug,
-    },
-    {
-      name: 'NOVASPHERE',
-      services: 'Brand Identity • UI Design',
-      image: projects[1]?.coverImage || fallbackProjectImage,
-      squareImage: projects[1]?.gallery?.[0] || projects[1]?.coverImage || fallbackProjectImage,
-      slug: projects[1]?.slug,
-    },
-    {
-      name: 'FORMORA',
-      services: 'Product Website Design • Interaction & Motion Design',
-      image: projects[2]?.coverImage || fallbackProjectImage,
-      squareImage: projects[2]?.gallery?.[0] || projects[2]?.coverImage || fallbackProjectImage,
-      slug: projects[2]?.slug,
-    },
-    {
-      name: 'PIXELWAVE',
-      services: 'UI/UX Design • Web Development',
-      image: projects[3]?.coverImage || fallbackProjectImage,
-      squareImage: projects[3]?.gallery?.[0] || projects[3]?.coverImage || fallbackProjectImage,
-      slug: projects[3]?.slug,
-    },
-    {
-      name: 'LUMICRAFT',
-      services: 'Brand Identity Design • Website Experience Design',
-      image: projects[4]?.coverImage || fallbackProjectImage,
-      squareImage: projects[4]?.gallery?.[0] || projects[4]?.coverImage || fallbackProjectImage,
-      slug: projects[4]?.slug,
-    },
-  ];
+  useEffect(() => {
+    let isMounted = true;
 
-  const renderLatestCard = (project: (typeof latestProjects)[number], index: number) => (
-    <motion.article
-      key={project.name}
-      initial={{ opacity: 0, y: 42 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full"
-    >
-      <Link to={project.slug ? `/project/${project.slug}` : '/work'} className="block">
-        <motion.div
-          initial={{ opacity: 0.6 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.45 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full overflow-hidden relative"
-        >
-          <motion.img
-            src={project.image}
-            alt={project.name}
-            className="w-full aspect-[605/519] object-cover object-center"
-            initial={{ scale: 1.16 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-            onError={(event) => {
-              event.currentTarget.src = fallbackProjectImage;
-            }}
-          />
+    const loadHomeData = async () => {
+      try {
+        const [projects, testimonials] = await Promise.all([
+          fetchProjects(),
+          fetchTestimonials(),
+        ]);
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-3 right-3 md:bottom-4 md:right-4 w-20 h-20 md:w-24 md:h-24 border border-primary/70 overflow-hidden"
-          >
-            <motion.img
-              src={project.squareImage}
-              alt={`${project.name} détail`}
-              className="w-full h-full object-cover object-center"
-              style={{ objectPosition: '50% 40%' }}
-              initial={{ scale: 1.18 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 1.1, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              onError={(event) => {
-                event.currentTarget.src = fallbackProjectImage;
-              }}
-            />
-          </motion.div>
-        </motion.div>
+        if (isMounted && projects.length > 0) {
+          setProjectsData(projects);
+        }
 
-        <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-          <h3 className="text-xl md:text-2xl leading-none tracking-tight uppercase font-black text-primary">
-            {project.name}
-          </h3>
-          <p className="text-[11px] md:text-xs text-secondary uppercase tracking-wide md:text-right">
-            {project.services}
-          </p>
-        </div>
-      </Link>
-    </motion.article>
-  );
+        if (isMounted && testimonials.length > 0) {
+          setTestimonialsData(testimonials);
+        }
+      } catch (error) {
+        console.warn('Falling back to local home data:', error);
+      }
+    };
+
+    loadHomeData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const latestProjects = projectsData.slice(0, 5).map((project) => ({
+    name: project.title,
+    services: `${project.category} • ${project.client}`,
+    image: project.coverImage || fallbackProjectImage,
+    squareImage: project.gallery?.[0] || project.coverImage || fallbackProjectImage,
+    slug: project.slug,
+  }));
+
+  const latestRevealEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
+  const latestListVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        delayChildren: 0.14,
+        staggerChildren: 0.09,
+      },
+    },
+  };
+  const latestItemVariants = {
+    hidden: { opacity: 0, y: 24 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: latestRevealEase,
+      },
+    },
+  };
+  useEffect(() => {
+    const section = feedbackSectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '-50px',
+      }
+    );
+
+    const revealElements = section.querySelectorAll('.feedback-reveal');
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      revealElements.forEach((el) => observer.unobserve(el));
+    };
+  }, [testimonialsData]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+        rootMargin: '-50px',
+      }
+    );
+
+    const cameraSection = cameraRevealRef.current;
+    const ctaSection = ctaRevealRef.current;
+
+    if (cameraSection) {
+      const revealElements = cameraSection.querySelectorAll('.reveal-section');
+      revealElements.forEach((el) => observer.observe(el));
+    }
+
+    if (ctaSection) {
+      const revealElements = ctaSection.querySelectorAll('.reveal-section');
+      revealElements.forEach((el) => observer.observe(el));
+    }
+
+    return () => {
+      if (cameraSection) {
+        const revealElements = cameraSection.querySelectorAll('.reveal-section');
+        revealElements.forEach((el) => observer.unobserve(el));
+      }
+      if (ctaSection) {
+        const revealElements = ctaSection.querySelectorAll('.reveal-section');
+        revealElements.forEach((el) => observer.unobserve(el));
+      }
+    };
+  }, []);
 
   return (
     <motion.div
@@ -361,16 +408,18 @@ const Home: React.FC = () => {
           </motion.div>
         </div>
       </section>
-
       {/* Clients Section */}
-      <section className="bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800 px-6 md:px-10 lg:px-12 py-24 md:py-28">
+      <section
+        ref={logosSectionRef}
+        className="bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800 px-6 md:px-10 lg:px-12 py-24 md:py-28"
+      >
         <div
           className="max-w-7xl mx-auto text-center w-full"
           style={{
             ['--trusted-logo-height' as any]: 'clamp(52px, 6vw, 80px)',
             ['--trusted-logo-filter' as any]: 'brightness(0) saturate(100%) invert(1) contrast(1.05)',
             ['--trusted-logo-opacity' as any]: '0.95',
-          }}
+                  }}
         >
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -384,95 +433,370 @@ const Home: React.FC = () => {
 
           <div className="grid grid-cols-7 justify-items-center items-center gap-y-0 gap-x-6 md:gap-x-10 lg:gap-x-14">
             {trustedByLogos.map((logo, index) => (
-              <TrustedByLogoItem key={`${logo.src}-${index}`} logo={logo} index={index} />
+              <TrustedByLogoItem
+                key={`${logo.src}-${index}`}
+                logo={logo}
+                index={index}
+                scrollProgress={logosScrollProgress}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Nos réalisations - Editorial Works Layout */}
-      <section className="bg-background py-20 md:py-28 px-6 md:px-10 lg:px-12">
-        <div className="w-full">
+      {/* Nos réalisations - Full-page sticky scroll selection */}
+      <section
+        className="bg-background relative"
+        style={{ height: 'auto' }}
+      >
+        <div style={{ perspective: '1200px' }}>
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-8 md:gap-10 lg:flex-row lg:items-start lg:justify-between"
+            className="w-full px-6 md:px-10 lg:px-12 py-12 md:py-16"
+            initial={{ opacity: 0, rotateX: 90 }}
+            whileInView={{ opacity: 1, rotateX: 0 }}
+            viewport={{ once: true, amount: 0 }}
+            transition={{ duration: 0.8, ease: latestRevealEase }}
+            style={{ transformStyle: 'preserve-3d' }}
           >
-            <div>
-              <p className="text-[12px] tracking-[0.2em] uppercase text-primary/85 mb-3">( WORKS )</p>
-              <h2 className="uppercase leading-[0.9] tracking-tight text-[44px] md:text-[72px] lg:text-[92px] font-black">
-                <span className="text-accent">Latest</span>{' '}
-                <span className="text-primary/90">Projects.</span>
-              </h2>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.6, ease: latestRevealEase }}
+              className="max-w-6xl mx-auto"
+            >
+                <p className="text-[12px] tracking-[0.2em] uppercase text-primary/85 mb-3">( WORKS )</p>
+                <div className="flex flex-col gap-5 lg:max-w-3xl">
+                  <h2 className="uppercase leading-[0.9] tracking-tight text-[44px] md:text-[72px] lg:text-[92px] font-black">
+                    <span className="text-accent">Latest</span>{' '}
+                    <span className="text-primary/90">Projects.</span>
+                  </h2>
+                  <p className="text-sm md:text-base text-secondary/90 max-w-2xl leading-relaxed">
+                    Survolez un projet pour l'afficher en grand avec son titre et ses informations.
+                  </p>
+                </div>
+              </motion.div>
 
-            <nav className="flex flex-wrap gap-x-3 gap-y-2 text-[11px] md:text-xs uppercase tracking-wide lg:justify-end lg:text-right text-secondary pt-1">
-              <span className="text-accent">Branding & Identity</span>
-              <span className="text-secondary/60">/</span>
-              <span>Web & Digital Experiences</span>
-              <span className="text-secondary/60">/</span>
-              <span>Marketing & Growth</span>
-            </nav>
-          </motion.div>
+              <div className="mt-10 md:mt-12">
+                <motion.div
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.25 }}
+                  variants={latestListVariants}
+                  className="space-y-0"
+                >
+                  {latestProjects.map((project, index) => {
+                    const isExpanded = activeLatestProjectIndex === index;
+                    const isEven = index % 2 === 0;
+                    return (
+                      <motion.div
+                        key={project.name}
+                        variants={latestItemVariants}
+                        className="border-t border-primary/15 last:border-b"
+                      >
+                        <div
+                          onMouseEnter={() => setActiveLatestProjectIndex(index)}
+                          className="cursor-pointer"
+                        >
+                          {!isExpanded && (
+                            <div className="py-5 md:py-6">
+                              <motion.div
+                                whileHover={{ x: isEven ? 6 : -6, y: -2 }}
+                                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                                className={`flex flex-col gap-2 ${isEven ? 'items-start' : 'items-end text-right'}`}
+                              >
+                                <h3 className="text-[30px] md:text-[42px] leading-[0.9] uppercase tracking-tight font-black text-white/80">
+                                  {project.name}
+                                </h3>
+                                <p className="text-xs md:text-sm text-secondary/75 uppercase tracking-[0.12em]">
+                                  {project.services}
+                                </p>
+                              </motion.div>
+                            </div>
+                          )}
 
-          <div className="mt-12 md:mt-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[10px] gap-y-8 md:gap-y-10">
-              {renderLatestCard(latestProjects[0], 0)}
-              {renderLatestCard(latestProjects[1], 1)}
-            </div>
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                                className="overflow-hidden"
+                              >
+                                <Link
+                                  to={project.slug ? `/project/${project.slug}` : '/work'}
+                                  className="group block py-6"
+                                >
+                                  <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                                    className="relative h-[180px] md:h-[240px] lg:h-[300px] w-full overflow-hidden rounded-xl border border-primary/15 bg-black/20"
+                                  >
+                                    <video
+                                      src="/videos/hero-showreel.mp4"
+                                      autoPlay
+                                      loop
+                                      muted
+                                      playsInline
+                                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
 
-            <div className="mt-[94px] flex justify-center">
-              <div className="w-full md:w-[calc(50%-5px)]">
-                {renderLatestCard(latestProjects[2], 2)}
+                                    <div className={`absolute ${isEven ? 'left-4 md:left-6' : 'right-4 md:right-6'} bottom-4 md:bottom-6 max-w-md ${isEven ? 'text-left' : 'text-right'}`}>
+                                      <p className="text-[9px] tracking-[0.2em] uppercase text-white/70 mb-2">
+                                        Projet sélectionné
+                                      </p>
+                                      <h3 className="text-white uppercase font-black tracking-tight leading-[0.95] text-[20px] md:text-[28px] lg:text-[32px] mb-2">
+                                        {project.name}
+                                      </h3>
+                                      <p className="text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-white/85 mb-3">
+                                        {project.services}
+                                      </p>
+                                      <p className={`inline-flex items-center gap-2 text-accent text-[11px] md:text-[12px] font-medium uppercase tracking-[0.1em] group-hover:gap-3 transition-all ${isEven ? 'flex-row' : 'flex-row-reverse'}`}>
+                                        <span>Voir le projet</span> <span aria-hidden="true">→</span>
+                                      </p>
+                                    </div>
+                                  </motion.div>
+                                </Link>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
+          </div>
+        </section>
 
-            <div className="mt-[94px] grid grid-cols-1 md:grid-cols-2 gap-x-[10px] gap-y-8 md:gap-y-10">
-              {renderLatestCard(latestProjects[3], 3)}
-              {renderLatestCard(latestProjects[4], 4)}
-            </div>
+      {/* Behind The Camera Section */}
+      <section ref={cameraRevealRef} className="relative py-32 overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/images/come.png)' }}
+        />
+        
+        {/* Overlay for better text visibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/60" />
+        
+        {/* Content */}
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
+          <h2 className="text-5xl md:text-8xl font-serif text-white mb-8 reveal-section">
+            Qui se cache derrière la caméra ?
+          </h2>
+          
+          <div className="reveal-section" style={{ ['--delay' as any]: '200ms' }}>
+            <Link
+              to="/about"
+              className="inline-flex items-center justify-center border border-white text-white px-8 md:px-10 py-3 md:py-4 uppercase tracking-widest text-xs font-medium hover:bg-white hover:text-blue-700 transition-all duration-300 rounded-full"
+            >
+              Découvrez mon univers
+            </Link>
           </div>
         </div>
       </section>
 
-       {/* Testimonials */}
-       <section className="py-24 px-6 md:px-12">
-            <div className="max-w-7xl mx-auto">
-            <div className="mb-12 text-center">
-                <h2 className="text-4xl md:text-6xl font-serif mb-2">Avis clients</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {testimonials.map((t, i) => (
-                    <motion.div 
-                        key={i}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: i * 0.1 }}
-                        className="bg-white/5 p-8 border border-white/10 hover:border-accent/50 transition-colors duration-300"
-                    >
-                        <p className="font-serif text-base italic mb-6 leading-relaxed">"{t.text}"</p>
-                        <div className="border-t border-white/10 pt-4">
-                            <p className="font-bold text-sm">{t.name}</p>
-                            {(t.role || t.company) && (
-                                <p className="text-xs text-secondary uppercase tracking-wider mt-1">{t.role && t.company ? `${t.role} ${t.company}` : t.company || t.role}</p>
-                            )}
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
-              <div className="mt-10 text-center">
-                <a href="https://share.google/vshM7cCGiINZjlXbZ" target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline uppercase tracking-widest">Consulter tous les avis Google →</a>
+      {/* Services Section - Split Layout */}
+      <section className="relative py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left - Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="text-xs tracking-[0.2em] uppercase text-blue-700/70 mb-4">( NOTRE APPROCHE )</p>
+              <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif text-blue-700 mb-8 leading-tight">
+                On écrit, on réalise, on partage
+              </h2>
+              
+              <div className="space-y-6">
+                <div className="border-l-2 border-blue-700 pl-6">
+                  <h3 className="text-xl md:text-2xl font-serif text-blue-700 mb-3">On écrit</h3>
+                  <p className="text-base text-gray-700 leading-relaxed">
+                    Définition de la stratégie de communication et du concept créatif. Nous structurons votre message pour qu'il résonne avec votre audience.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-blue-700 pl-6">
+                  <h3 className="text-xl md:text-2xl font-serif text-blue-700 mb-3">On réalise</h3>
+                  <p className="text-base text-gray-700 leading-relaxed">
+                    Production audiovisuelle complète : de la direction artistique au montage final. Chaque image est pensée pour servir votre identité.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-blue-700 pl-6">
+                  <h3 className="text-xl md:text-2xl font-serif text-blue-700 mb-3">On partage</h3>
+                  <p className="text-base text-gray-700 leading-relaxed">
+                    Déploiement stratégique de vos contenus sur les canaux adaptés. Nous maximisons l'impact de chaque création pour atteindre vos objectifs marketing.
+                  </p>
+                </div>
               </div>
-            </div>
-       </section>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, duration: 0.6 }}
+                className="mt-10"
+              >
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 text-blue-700 text-sm uppercase tracking-widest font-medium border-b-2 border-blue-700 pb-1 hover:text-blue-800 hover:border-blue-800 transition-colors"
+                >
+                  Découvrir nos services <span>→</span>
+                </Link>
+              </motion.div>
+            </motion.div>
+
+            {/* Right - Video */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="relative"
+            >
+              <div className="relative aspect-[9/16] md:aspect-video w-full overflow-hidden rounded-lg shadow-2xl">
+                <video
+                  className="absolute inset-0 w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                >
+                  <source src="/videos/hero-showreel.mp4" type="video/mp4" />
+                  <source src="/videos/hero-showreel.mov" type="video/quicktime" />
+                </video>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials - Premium Webflow-style Section with Horizontal Scroll */}
+      <section
+        ref={feedbackSectionRef}
+        className="relative py-32 overflow-hidden feedback-section bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800"
+      >
+        <div className="absolute inset-0 pointer-events-none opacity-30">
+          <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: 'rgba(0, 64, 255, 0.15)' }}></div>
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: 'rgba(0, 64, 255, 0.1)' }}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto relative z-10 px-6 md:px-12">
+          <div className="mb-20 text-center feedback-reveal feedback-title">
+            <h2 className="text-5xl md:text-7xl font-serif text-white mb-4">Avis clients</h2>
+            <div className="h-px w-16 mx-auto" style={{ background: 'rgba(255, 255, 255, 0.3)' }} />
+          </div>
+
+          <div className="relative mb-16 overflow-hidden">
+            <motion.div
+              className="flex gap-8"
+              animate={{ x: [0, -1 * (testimonialsData.length * 400)] }}
+              transition={{
+                x: {
+                  duration: Math.max(testimonialsData.length, 1) * 8,
+                  repeat: Infinity,
+                  ease: 'linear',
+                },
+              }}
+            >
+              {[...testimonialsData, ...testimonialsData].map((t, i) => (
+                <div
+                  key={i}
+                  className="feedback-reveal feedback-card flex-shrink-0"
+                  style={{
+                    ['--delay' as any]: `${(i % testimonialsData.length) * 100}ms`,
+                    width: '380px',
+                    maxWidth: '380px',
+                  }}
+                >
+                  <div
+                    className="feedback-card-inner group relative p-8 border backdrop-blur-sm h-full"
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      borderColor: 'rgba(255, 255, 255, 0.14)',
+                      borderRadius: '8px',
+                    }}
+                  >
+                    <div
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.03)',
+                        borderRadius: '8px',
+                        transition: 'opacity 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                    />
+
+                    <div className="mb-6 text-accent/40 text-3xl leading-none">"</div>
+
+                    <p
+                      className="font-serif text-base italic mb-8 leading-relaxed"
+                      style={{ color: 'rgba(242, 242, 240, 0.88)' }}
+                    >
+                      {t.text}
+                    </p>
+
+                    <div
+                      className="h-px w-12 mb-6 group-hover:w-16"
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.12)',
+                        transition: 'width 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                    />
+
+                    <div>
+                      <p className="font-serif font-semibold text-sm text-white mb-1">{t.name}</p>
+                      {(t.role || t.company) && (
+                        <p
+                          className="text-xs uppercase font-sans"
+                          style={{
+                            color: 'rgba(242, 242, 240, 0.55)',
+                            letterSpacing: '0.08em',
+                          }}
+                        >
+                          {t.role && t.company ? `${t.role} ${t.company}` : t.company || t.role}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          <div className="text-center feedback-reveal feedback-cta" style={{ ['--delay' as any]: `${testimonialsData.length * 100 + 100}ms` }}>
+            <a
+              href="https://share.google/vshM7cCGiINZjlXbZ"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center border border-white text-white px-8 md:px-10 py-3 md:py-4 uppercase tracking-widest text-xs font-medium hover:bg-white hover:text-blue-700 transition-all duration-300 rounded-full"
+            >
+              Consulter tous les avis Google
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* CTA */}
-      <section className="py-32 flex flex-col items-center justify-center text-center px-6">
-            <h2 className="text-5xl md:text-8xl font-serif mb-8">Prêt à tourner ?</h2>
-            <Link to="/contact" className="text-xl md:text-2xl border-b border-accent pb-1 hover:text-accent transition-colors">Lancer un projet</Link>
+      <section ref={ctaRevealRef} className="py-32 flex flex-col items-center justify-center text-center px-6 bg-white">
+            <h2 className="text-5xl md:text-8xl font-serif mb-8 text-blue-700 reveal-section">Prêt à tourner ?</h2>
+            <div className="reveal-section" style={{ ['--delay' as any]: '200ms' }}>
+              <Link to="/contact" className="inline-block text-xl md:text-2xl border-b border-blue-700 text-blue-700 pb-1 hover:text-blue-800 transition-all duration-300 hover:scale-110">
+                Lancer un projet
+              </Link>
+            </div>
       </section>
     </motion.div>
   );
