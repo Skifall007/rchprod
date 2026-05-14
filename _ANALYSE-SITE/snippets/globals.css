@@ -1,0 +1,72 @@
+/* src/app/globals.css ou src/styles/globals.css
+ * Ajouts à mettre dans ton fichier global pour faire fonctionner les composants.
+ */
+
+/* ---------- Marquee infinie pour LogoMarquee ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+
+/* Pause au survol (optionnel mais agréable) */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- Variables design (palette du site) ---------- */
+:root {
+  /* Bleu de référence — celui du dossier "blue/uniforme/" */
+  --brand-blue: #1e3a8a; /* slate-900 + tint bleu */
+  --brand-blue-soft: #3b82f6;
+
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
+  --bg-dark: #0f172a;
+
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+}
+
+/* ---------- Typo de base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Vidéos : cache les contrôles natifs au survol des cartes ---------- */
+video::-webkit-media-controls-overlay-play-button {
+  display: none;
+}
+
+/* ---------- Accessibilité : reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

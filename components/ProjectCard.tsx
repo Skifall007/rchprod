@@ -9,14 +9,28 @@ interface ProjectCardProps {
   index: number;
 }
 
+const projectCardVideoBySlug: Record<string, string> = {
+  'neon-drifter': '/videos/odres-hero.mp4',
+  'morgan-kirch': '/videos/morgan-kirch-hero.mp4',
+  'urban-flow': '/videos/filos-hero.mp4',
+  'craftsman': '/videos/layko-hero.mp4',
+  'marcapar': '/videos/marcapar-hero.mp4',
+  'vogue-cover': '/videos/tatiane-hero.mp4',
+  'tech-vision': '/videos/couturiere-hero.mp4',
+};
+
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const isEven = index % 2 === 0;
+  const isFirstCard = index === 0;
+  const cardVideoSrc = projectCardVideoBySlug[project.slug] || project.videoSrc;
+  const hasCardVideo = Boolean(cardVideoSrc);
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
+      initial={isFirstCard ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      animate={isFirstCard ? { opacity: 1, y: 0 } : undefined}
+      whileInView={isFirstCard ? undefined : { opacity: 1, y: 0 }}
+      viewport={isFirstCard ? undefined : { once: true, margin: "-50px", amount: 0.15 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="w-full py-16 md:py-24 border-b border-white/5"
     >
@@ -33,11 +47,30 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 z-10" />
 
             {/* Image with Zoom Effect */}
-            <motion.img
-              src={project.coverImage}
-              alt={project.title}
-              className="w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
-            />
+            {hasCardVideo ? (
+              <motion.video
+                src={cardVideoSrc}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            ) : (
+              <div
+                className="w-full h-full flex items-center justify-center"
+                style={{ backgroundColor: (project.slug === 'morgan-kirch' || project.slug === 'marcapar' || project.slug === 'vogue-cover') ? '#ffffff' : 'transparent' }}
+              >
+                <motion.img
+                  src={project.coverImage}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                  className={`transform transition-transform duration-700 ease-out group-hover:scale-105 ${(project.slug === 'morgan-kirch' || project.slug === 'marcapar' || project.slug === 'vogue-cover') ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}`}
+                />
+              </div>
+            )}
 
             {/* Award/Badge */}
             {project.award && (
@@ -59,9 +92,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           {/* Content Section */}
           <motion.div
             className={`flex flex-col justify-start ${!isEven ? 'md:order-1' : ''}`}
-            initial={{ opacity: 0, x: isEven ? -20 : 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={isFirstCard ? { opacity: 1, x: 0 } : { opacity: 0, x: isEven ? -20 : 20 }}
+            animate={isFirstCard ? { opacity: 1, x: 0 } : undefined}
+            whileInView={isFirstCard ? undefined : { opacity: 1, x: 0 }}
+            viewport={isFirstCard ? undefined : { once: true }}
             transition={{ duration: 0.6, delay: index * 0.1 + 0.1 }}
           >
             {/* Category/Type */}

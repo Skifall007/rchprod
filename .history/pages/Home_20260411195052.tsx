@@ -1,0 +1,824 @@
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  MotionValue,
+} from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowDown, Menu, X, ChevronDown } from 'lucide-react';
+import AnimatedText from '../components/AnimatedText';
+import { projects as fallbackProjects, testimonials as fallbackTestimonials } from '../data/mockData';
+import { fetchProjects, fetchTestimonials } from '../data/supabaseData';
+import { Project, Testimonial } from '../types';
+
+type ClientLogo = {
+  src: string;
+  alt: string;
+  keepOriginalColor?: boolean;
+  filterOverride?: string;
+};
+
+type TrustedByLogoItemProps = {
+  logo: ClientLogo;
+  index: number;
+  scrollProgress: MotionValue<number>;
+};
+
+const TrustedByLogoItem: React.FC<TrustedByLogoItemProps> = ({ logo, index }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ scale: 1, y: 0 }}
+      className="flex items-center justify-center w-full will-change-transform"
+    >
+      <img
+        src={logo.src}
+        alt={logo.alt}
+        className="w-auto object-contain"
+        style={{
+          height: 'var(--trusted-logo-height)',
+          filter: logo.filterOverride ?? (logo.keepOriginalColor ? 'none' : 'var(--trusted-logo-filter)'),
+          opacity: 'var(--trusted-logo-opacity)',
+        }}
+      />
+    </motion.div>
+  );
+};
+
+const Home: React.FC = () => {
+  const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hoveredLetterDesktop, setHoveredLetterDesktop] = useState<number | null>(null);
+  const [hoveredLetterMobile, setHoveredLetterMobile] = useState<number | null>(null);
+  const [activeLatestProjectIndex, setActiveLatestProjectIndex] = useState(0);
+  const [projectsData, setProjectsData] = useState<Project[]>(fallbackProjects);
+  const [testimonialsData, setTestimonialsData] = useState<Testimonial[]>(fallbackTestimonials);
+  const fallbackProjectImage = '/images/portrait.jpg';
+  const logosSectionRef = useRef<HTMLElement | null>(null);
+  const feedbackSectionRef = useRef<HTMLElement | null>(null);
+  const cameraRevealRef = useRef<HTMLElement | null>(null);
+  const ctaRevealRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: logosScrollProgress } = useScroll({
+    target: logosSectionRef,
+    offset: ['start 80%', 'end 20%'],
+  });
+
+  const navLinks = [
+    { name: 'Projets', path: '/work' },
+    { name: 'Services', path: '/services' },
+    { name: 'A propos', path: '/about' },
+    { name: 'Contact', path: '/contact' },
+  ];
+
+  const clientLogos: ClientLogo[] = [
+    { src: '/images/logo_les_clefs_dor.png', alt: "Les Clefs d'Or" },
+    { src: '/images/Logo-Miss-Rhone-Alpes.png', alt: 'Miss Rhone-Alpes' },
+    { src: '/images/logo_lettres_blanches.png', alt: 'Logo Lettres Blanches' },
+    { src: '/images/tatianedefreitaslogo', alt: 'Tatiane de Freitas', keepOriginalColor: true, filterOverride: 'none' },
+    { src: '/images/logo-marron.png', alt: 'Logo Marron' },
+    { src: '/images/logo_cropped.webp', alt: 'Logo Cropped' },
+    { src: '/images/logo_lettres_blanches_2.png', alt: 'Lettres Blanches 2' },
+  ];
+
+  const trustedByLogos = clientLogos;
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadHomeData = async () => {
+      try {
+        const [projects, testimonials] = await Promise.all([
+          fetchProjects(),
+          fetchTestimonials(),
+        ]);
+
+        if (isMounted && projects.length > 0) {
+          setProjectsData(projects);
+        }
+
+        if (isMounted && testimonials.length > 0) {
+          setTestimonialsData(testimonials);
+        }
+      } catch (error) {
+        console.warn('Falling back to local home data:', error);
+      }
+    };
+
+    loadHomeData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const latestProjects = projectsData.slice(0, 5).map((project) => ({
+    name: project.title,
+    services: `${project.category} • ${project.client}`,
+    image: project.coverImage || fallbackProjectImage,
+    squareImage: project.gallery?.[0] || project.coverImage || fallbackProjectImage,
+    slug: project.slug,
+  }));
+
+  const latestRevealEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
+  const latestListVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        delayChildren: 0.14,
+        staggerChildren: 0.09,
+      },
+    },
+  };
+  const latestItemVariants = {
+    hidden: { opacity: 0, y: 24 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: latestRevealEase,
+      },
+    },
+  };
+  useEffect(() => {
+    const section = feedbackSectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '-50px',
+      }
+    );
+
+    const revealElements = section.querySelectorAll('.feedback-reveal');
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      revealElements.forEach((el) => observer.unobserve(el));
+    };
+  }, [testimonialsData]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+        rootMargin: '-50px',
+      }
+    );
+
+    const cameraSection = cameraRevealRef.current;
+    const ctaSection = ctaRevealRef.current;
+
+    if (cameraSection) {
+      const revealElements = cameraSection.querySelectorAll('.reveal-section');
+      revealElements.forEach((el) => observer.observe(el));
+    }
+
+    if (ctaSection) {
+      const revealElements = ctaSection.querySelectorAll('.reveal-section');
+      revealElements.forEach((el) => observer.observe(el));
+    }
+
+    return () => {
+      if (cameraSection) {
+        const revealElements = cameraSection.querySelectorAll('.reveal-section');
+        revealElements.forEach((el) => observer.unobserve(el));
+      }
+      if (ctaSection) {
+        const revealElements = ctaSection.querySelectorAll('.reveal-section');
+        revealElements.forEach((el) => observer.unobserve(el));
+      }
+    };
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="w-full bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800"
+    >
+      {/* Hero Section - Floating Card */}
+      <section className="relative px-2 md:px-3 lg:px-3 py-3 md:py-4 min-h-screen flex items-center justify-center">
+        {/* Hero Card Container */}
+        <div 
+          className="relative w-full hero-container" 
+          style={{ width: 'calc(100% - 12px)', height: 'calc(100vh - 24px)', maxHeight: 'calc(100vh - 24px)', borderRadius: '26px', overflow: 'hidden', margin: '0 auto' }}
+        >
+          {/* Video Background */}
+            <video
+              className="absolute inset-0 w-full h-full object-cover z-0"
+              style={{ objectPosition: 'center', transform: 'scale(1.2)' }}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+            >
+              <source src="/vidéos/Comecasasite.mov" type="video/quicktime" />
+            </video>
+
+          {/* Top Gradient Overlay for Navbar Visibility */}
+          <div 
+            className="absolute inset-0 pointer-events-none z-[5]"
+            style={{
+              background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 60%)'
+            }}
+          />
+
+          {/* Integrated Navbar - Transparent Overlay */}
+          <nav className="absolute top-0 left-0 right-0 px-8 md:px-10 lg:px-12 py-7 md:py-8 text-white w-full z-20 bg-transparent pointer-events-auto">
+            {/* Desktop Navbar */}
+            <div className="hidden md:flex items-center justify-between w-full">
+              <Link to="/" className="text-lg md:text-xl font-bold tracking-widest font-serif drop-shadow-lg group inline-block">
+                {"Côme Roche".split('').map((char, index) => (
+                  <motion.span
+                    key={index}
+                    className="inline-block"
+                    onHoverStart={() => setHoveredLetterDesktop(index)}
+                    onHoverEnd={() => setHoveredLetterDesktop(null)}
+                    animate={{
+                      color: hoveredLetterDesktop !== null && hoveredLetterDesktop !== index ? "#0040ff" : "#ffffff"
+                    }}
+                    whileHover={{ 
+                      rotateY: 360,
+                      transition: { duration: 0.6, ease: "easeInOut" }
+                    }}
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </motion.span>
+                ))}
+              </Link>
+              <div className="flex gap-12 lg:gap-16">
+                {navLinks.map((link) => (
+                  <div key={link.name} className="relative group overflow-hidden">
+                    <Link to={link.path} className="text-xs md:text-sm font-medium uppercase tracking-wider block drop-shadow-lg hover:text-accent transition-colors duration-300">
+                      {link.name}
+                    </Link>
+                    <span className={`absolute bottom-0 left-0 w-full h-[2px] bg-accent transform origin-left transition-transform duration-300 ${location.pathname === link.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile Navbar */}
+            <div className="flex md:hidden justify-between items-center w-full">
+              <Link to="/" className="text-lg font-bold tracking-widest font-serif drop-shadow-lg group inline-block">
+                {"Côme Roche".split('').map((char, index) => (
+                  <motion.span
+                    key={index}
+                    onHoverStart={() => setHoveredLetterMobile(index)}
+                    onHoverEnd={() => setHoveredLetterMobile(null)}
+                    animate={{
+                      color: hoveredLetterMobile !== null && hoveredLetterMobile !== index ? "#0040ff" : "#ffffff"
+                    }}
+                    whileHover={{ 
+                      rotateY: 360,
+                      transition: { duration: 0.6, ease: "easeInOut" }
+                    }}
+                    style={{ display: 'inline-block', transformStyle: 'preserve-3d' }}
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </motion.span>
+                ))}
+              </Link>
+              
+              <button
+                className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider border border-white/50 px-3 py-2 rounded hover:border-white transition-colors drop-shadow-lg"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+              >
+                Menu
+                <motion.div
+                  animate={{ rotate: isMenuOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ChevronDown size={16} />
+                </motion.div>
+              </button>
+            </div>
+
+            {/* Mobile Menu Dropdown */}
+            <AnimatePresence>
+              {isMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="absolute z-50 top-16 right-4 bg-white/95 border border-white/30 rounded-lg overflow-hidden shadow-lg md:hidden backdrop-blur-md"
+                >
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.name}
+                      to={link.path}
+                      className={`block px-6 py-3 text-xs font-medium uppercase tracking-wider border-b border-white/20 last:border-b-0 hover:bg-white/20 transition-colors ${
+                        location.pathname === link.path ? 'text-blue-700' : 'text-blue-700'
+                      }`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </nav>
+
+          {/* Main Content - Left Aligned, Vertically Centered */}
+          <div className="absolute inset-0 flex items-center pl-8 md:pl-12 lg:pl-14" style={{ zIndex: 10 }}>
+            <div className="max-w-[520px]">
+              {/* Main Title */}
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-[1] mb-6 md:mb-8 text-white uppercase">
+                <AnimatedText text="RÉALISATEUR DE" delay={0.3} className="text-white" trigger="load" />
+                <br />
+                <AnimatedText text="RÉCITS VISUELS" delay={0.5} className="text-white" trigger="load" />
+              </h1>
+
+              {/* Description Paragraph */}
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7, duration: 0.7 }}
+                className="text-base md:text-lg font-light text-white leading-relaxed mb-8 md:mb-10 max-w-lg"
+              >
+                J'aide les marques à se rendre évidentes, crédibles et désirables
+              </motion.p>
+
+              {/* CTA Button */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1, duration: 0.7 }}
+              >
+                <Link
+                  to="/work"
+                  className="inline-flex items-center justify-center border border-blue-700 text-blue-700 px-8 md:px-10 py-3 md:py-4 uppercase tracking-widest text-xs font-medium hover:bg-blue-700 hover:text-white transition-all duration-300 rounded-full"
+                >
+                  Voir le showreel
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Scroll Indicator */}
+          <motion.div
+            className="absolute bottom-8 right-8 md:right-12 md:bottom-12 hidden md:flex flex-col items-center gap-3 text-white drop-shadow-lg"
+            style={{ zIndex: 10 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.8, duration: 0.7 }}
+          >
+            <span className="text-xs tracking-widest uppercase" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Defiler</span>
+            <ArrowDown size={16} className="animate-bounce" />
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800 px-6 md:px-10 lg:px-12 py-16 md:py-20 lg:py-24">
+        <div className="w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.45 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl lg:max-w-3xl"
+          >
+            <motion.h2
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="font-serif italic text-4xl md:text-5xl lg:text-6xl text-primary leading-none tracking-tight mb-5"
+            >
+              Côme Roche
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base md:text-lg text-primary/78 leading-relaxed max-w-xl"
+            >
+              J'allie le plaisir de la création et le sens du contact pour offrir à votre image de marque la visibilité et l'authenticité qu'elle mérite.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Clients Section */}
+      <section
+        ref={logosSectionRef}
+        className="bg-white px-6 md:px-10 lg:px-12 py-24 md:py-28"
+      >
+        <div
+          className="max-w-7xl mx-auto text-center w-full"
+          style={{
+            ['--trusted-logo-height' as any]: 'clamp(64px, 7.4vw, 104px)',
+            ['--trusted-logo-filter' as any]: 'brightness(0) saturate(100%) invert(24%) sepia(95%) saturate(2980%) hue-rotate(220deg) brightness(92%) contrast(93%)',
+            ['--trusted-logo-force-filter' as any]: 'brightness(0) saturate(100%) invert(24%) sepia(95%) saturate(2980%) hue-rotate(220deg) brightness(92%) contrast(93%)',
+            ['--trusted-logo-opacity' as any]: '1',
+                  }}
+        >
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="text-blue-700 uppercase tracking-[0.3em] text-[14px] md:text-[16px] font-semibold mb-16 md:mb-20"
+          >
+            Ils comptent sur moi
+          </motion.h2>
+
+          <div className="grid grid-cols-7 justify-items-center items-center gap-y-0 gap-x-4 md:gap-x-8 lg:gap-x-12">
+            {trustedByLogos.map((logo, index) => (
+              <TrustedByLogoItem
+                key={`${logo.src}-${index}`}
+                logo={logo}
+                index={index}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Nos réalisations - Full-page sticky scroll selection */}
+      <section
+        className="bg-background relative"
+        style={{ height: 'auto' }}
+      >
+        <div style={{ perspective: '1200px' }}>
+          <motion.div
+            className="w-full px-6 md:px-10 lg:px-12 py-12 md:py-16"
+            initial={{ opacity: 0, rotateX: 90 }}
+            whileInView={{ opacity: 1, rotateX: 0 }}
+            viewport={{ once: true, amount: 0 }}
+            transition={{ duration: 0.8, ease: latestRevealEase }}
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.6, ease: latestRevealEase }}
+              className="max-w-6xl mx-auto"
+            >
+                <p className="text-[12px] tracking-[0.2em] uppercase text-primary/85 mb-3">( WORKS )</p>
+                <div className="flex flex-col gap-5 lg:max-w-3xl">
+                  <h2 className="uppercase leading-[0.9] tracking-tight text-[44px] md:text-[72px] lg:text-[92px] font-black">
+                    <span className="text-accent">Latest</span>{' '}
+                    <span className="text-primary/90">Projects.</span>
+                  </h2>
+                  <p className="text-sm md:text-base text-secondary/90 max-w-2xl leading-relaxed">
+                    Survolez un projet pour l'afficher en grand avec son titre et ses informations.
+                  </p>
+                </div>
+              </motion.div>
+
+              <div className="mt-10 md:mt-12">
+                <motion.div
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.25 }}
+                  variants={latestListVariants}
+                  className="space-y-0"
+                >
+                  {latestProjects.map((project, index) => {
+                    const isExpanded = activeLatestProjectIndex === index;
+                    const isEven = index % 2 === 0;
+                    return (
+                      <motion.div
+                        key={project.name}
+                        variants={latestItemVariants}
+                        className="border-t border-primary/15 last:border-b"
+                      >
+                        <div
+                          onMouseEnter={() => setActiveLatestProjectIndex(index)}
+                          className="cursor-pointer"
+                        >
+                          {!isExpanded && (
+                            <div className="py-5 md:py-6">
+                              <motion.div
+                                whileHover={{ x: isEven ? 6 : -6, y: -2 }}
+                                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                                className={`flex flex-col gap-2 ${isEven ? 'items-start' : 'items-end text-right'}`}
+                              >
+                                <h3 className="text-[30px] md:text-[42px] leading-[0.9] uppercase tracking-tight font-black text-white/80">
+                                  {project.name}
+                                </h3>
+                                <p className="text-xs md:text-sm text-secondary/75 uppercase tracking-[0.12em]">
+                                  {project.services}
+                                </p>
+                              </motion.div>
+                            </div>
+                          )}
+
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                                className="overflow-hidden"
+                              >
+                                <Link
+                                  to={project.slug ? `/project/${project.slug}` : '/work'}
+                                  className="group block py-6"
+                                >
+                                  <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                                    className="relative h-[180px] md:h-[240px] lg:h-[300px] w-full overflow-hidden rounded-xl border border-primary/15 bg-black/20"
+                                  >
+                                    <video
+                                      src="/videos/hero-showreel.mp4"
+                                      autoPlay
+                                      loop
+                                      muted
+                                      playsInline
+                                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+
+                                    <div className={`absolute ${isEven ? 'left-4 md:left-6' : 'right-4 md:right-6'} bottom-4 md:bottom-6 max-w-md ${isEven ? 'text-left' : 'text-right'}`}>
+                                      <p className="text-[9px] tracking-[0.2em] uppercase text-white/70 mb-2">
+                                        Projet sélectionné
+                                      </p>
+                                      <h3 className="text-white uppercase font-black tracking-tight leading-[0.95] text-[20px] md:text-[28px] lg:text-[32px] mb-2">
+                                        {project.name}
+                                      </h3>
+                                      <p className="text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-white/85 mb-3">
+                                        {project.services}
+                                      </p>
+                                      <p className={`inline-flex items-center gap-2 text-accent text-[11px] md:text-[12px] font-medium uppercase tracking-[0.1em] group-hover:gap-3 transition-all ${isEven ? 'flex-row' : 'flex-row-reverse'}`}>
+                                        <span>Voir le projet</span> <span aria-hidden="true">→</span>
+                                      </p>
+                                    </div>
+                                  </motion.div>
+                                </Link>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+      {/* Behind The Camera Section */}
+      <section ref={cameraRevealRef} className="relative py-32 overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/images/come.png)' }}
+        />
+        
+        {/* Overlay for better text visibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/60" />
+        
+        {/* Content */}
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
+          <h2 className="text-5xl md:text-8xl font-serif text-white mb-8 reveal-section">
+            Qui se cache derrière la caméra ?
+          </h2>
+          
+          <div className="reveal-section" style={{ ['--delay' as any]: '200ms' }}>
+            <Link
+              to="/about"
+              className="inline-flex items-center justify-center border border-white text-white px-8 md:px-10 py-3 md:py-4 uppercase tracking-widest text-xs font-medium hover:bg-white hover:text-blue-700 transition-all duration-300 rounded-full"
+            >
+              Découvrez mon univers
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section - Split Layout */}
+      <section className="relative py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left - Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="text-xs tracking-[0.2em] uppercase text-blue-700/70 mb-4">( NOTRE APPROCHE )</p>
+              <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif text-blue-700 mb-8 leading-tight">
+                On écrit, on réalise, on partage
+              </h2>
+              
+              <div className="space-y-6">
+                <div className="border-l-2 border-blue-700 pl-6">
+                  <h3 className="text-xl md:text-2xl font-serif text-blue-700 mb-3">On écrit</h3>
+                  <p className="text-base text-gray-700 leading-relaxed">
+                    Définition de la stratégie de communication et du concept créatif. Nous structurons votre message pour qu'il résonne avec votre audience.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-blue-700 pl-6">
+                  <h3 className="text-xl md:text-2xl font-serif text-blue-700 mb-3">On réalise</h3>
+                  <p className="text-base text-gray-700 leading-relaxed">
+                    Production audiovisuelle complète : de la direction artistique au montage final. Chaque image est pensée pour servir votre identité.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-blue-700 pl-6">
+                  <h3 className="text-xl md:text-2xl font-serif text-blue-700 mb-3">On partage</h3>
+                  <p className="text-base text-gray-700 leading-relaxed">
+                    Déploiement stratégique de vos contenus sur les canaux adaptés. Nous maximisons l'impact de chaque création pour atteindre vos objectifs marketing.
+                  </p>
+                </div>
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, duration: 0.6 }}
+                className="mt-10"
+              >
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 text-blue-700 text-sm uppercase tracking-widest font-medium border-b-2 border-blue-700 pb-1 hover:text-blue-800 hover:border-blue-800 transition-colors"
+                >
+                  Découvrir nos services <span>→</span>
+                </Link>
+              </motion.div>
+            </motion.div>
+
+            {/* Right - Video */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="relative"
+            >
+              <div className="relative aspect-[9/16] w-full max-w-[420px] mx-auto overflow-hidden rounded-lg shadow-2xl">
+                <video
+                  key="miss-rhones-alpes-video"
+                  className="absolute inset-0 w-full h-full object-cover scale-[1.08]"
+                  src="/videos/MISS RHONES ALPES.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials - Premium Webflow-style Section with Horizontal Scroll */}
+      <section
+        ref={feedbackSectionRef}
+        className="relative py-32 overflow-hidden feedback-section bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800"
+      >
+        <div className="absolute inset-0 pointer-events-none opacity-30">
+          <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: 'rgba(0, 64, 255, 0.15)' }}></div>
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: 'rgba(0, 64, 255, 0.1)' }}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto relative z-10 px-6 md:px-12">
+          <div className="mb-20 text-center feedback-reveal feedback-title">
+            <h2 className="text-5xl md:text-7xl font-serif text-white mb-4">Avis clients</h2>
+            <div className="h-px w-16 mx-auto" style={{ background: 'rgba(255, 255, 255, 0.3)' }} />
+          </div>
+
+          <div className="relative mb-16 overflow-hidden">
+            <motion.div
+              className="flex gap-8"
+              animate={{ x: [0, -1 * (testimonialsData.length * 400)] }}
+              transition={{
+                x: {
+                  duration: Math.max(testimonialsData.length, 1) * 8,
+                  repeat: Infinity,
+                  ease: 'linear',
+                },
+              }}
+            >
+              {[...testimonialsData, ...testimonialsData].map((t, i) => (
+                <div
+                  key={i}
+                  className="feedback-reveal feedback-card flex-shrink-0"
+                  style={{
+                    ['--delay' as any]: `${(i % testimonialsData.length) * 100}ms`,
+                    width: '380px',
+                    maxWidth: '380px',
+                  }}
+                >
+                  <div
+                    className="feedback-card-inner group relative p-8 border backdrop-blur-sm h-full"
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      borderColor: 'rgba(255, 255, 255, 0.14)',
+                      borderRadius: '8px',
+                    }}
+                  >
+                    <div
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.03)',
+                        borderRadius: '8px',
+                        transition: 'opacity 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                    />
+
+                    <div className="mb-6 text-accent/40 text-3xl leading-none">"</div>
+
+                    <p
+                      className="font-serif text-base italic mb-8 leading-relaxed"
+                      style={{ color: 'rgba(242, 242, 240, 0.88)' }}
+                    >
+                      {t.text}
+                    </p>
+
+                    <div
+                      className="h-px w-12 mb-6 group-hover:w-16"
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.12)',
+                        transition: 'width 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                    />
+
+                    <div>
+                      <p className="font-serif font-semibold text-sm text-white mb-1">{t.name}</p>
+                      {(t.role || t.company) && (
+                        <p
+                          className="text-xs uppercase font-sans"
+                          style={{
+                            color: 'rgba(242, 242, 240, 0.55)',
+                            letterSpacing: '0.08em',
+                          }}
+                        >
+                          {t.role && t.company ? `${t.role} ${t.company}` : t.company || t.role}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          <div className="text-center feedback-reveal feedback-cta" style={{ ['--delay' as any]: `${testimonialsData.length * 100 + 100}ms` }}>
+            <a
+              href="https://share.google/vshM7cCGiINZjlXbZ"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center border border-white text-white px-8 md:px-10 py-3 md:py-4 uppercase tracking-widest text-xs font-medium hover:bg-white hover:text-blue-700 transition-all duration-300 rounded-full"
+            >
+              Consulter tous les avis Google
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section ref={ctaRevealRef} className="py-32 flex flex-col items-center justify-center text-center px-6 bg-white">
+            <h2 className="text-5xl md:text-8xl font-serif mb-8 text-blue-700 reveal-section">Prêt à tourner ?</h2>
+            <div className="reveal-section" style={{ ['--delay' as any]: '200ms' }}>
+              <Link to="/contact" className="inline-block text-xl md:text-2xl border-b border-blue-700 text-blue-700 pb-1 hover:text-blue-800 transition-all duration-300 hover:scale-110">
+                Lancer un projet
+              </Link>
+            </div>
+      </section>
+    </motion.div>
+  );
+};
+
+export default Home;

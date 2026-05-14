@@ -6,11 +6,15 @@ interface AnimatedTextProps {
   className?: string;
   delay?: number;
   type?: 'word' | 'char';
+  trigger?: 'load' | 'inView';
 }
 
-const AnimatedText: React.FC<AnimatedTextProps> = ({ text, className = '', delay = 0, type = 'word' }) => {
+const AnimatedText: React.FC<AnimatedTextProps> = ({ text, className = '', delay = 0, type = 'word', trigger = 'inView' }) => {
   const words = text.split(' ');
   const chars = text.split('');
+  const animationProps = trigger === 'load'
+    ? { initial: 'hidden' as const, animate: 'visible' as const }
+    : { initial: 'hidden' as const, whileInView: 'visible' as const, viewport: { once: true } };
 
   const container = {
     hidden: { opacity: 0 },
@@ -46,9 +50,7 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({ text, className = '', delay
         <motion.span
             className={`inline-block ${className}`}
             variants={container}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+        {...animationProps}
         >
             {chars.map((char, index) => (
                 <motion.span variants={child} key={index}>
@@ -63,9 +65,7 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({ text, className = '', delay
     <motion.div
       style={{ overflow: 'hidden', display: 'flex', flexWrap: 'wrap' }}
       variants={container}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      {...animationProps}
       className={className}
     >
       {words.map((word, index) => (

@@ -3,16 +3,21 @@ import { Project, Service, Testimonial } from '../types';
 export const projects: Project[] = [
   {
     slug: 'neon-drifter',
-    title: 'Neon Drifter',
-    year: '2024',
-    client: 'Porsche',
+    title: 'Odres',
+    year: '2026',
+    client: 'Odres',
     director: 'Côme Guesclin',
-    category: 'Publicite',
-    shortDescription: "Spot publicitaire nerveux mettant en scène la nouvelle gamme électrique dans une ville dystopique.",
-    description: "Un spot publicitaire nerveux mettant en scene la nouvelle gamme electrique dans une ville dystopique au neon. L'objectif etait de marier heritage et futurisme.",
+    category: 'Droit de la santé',
+    format: 'Film de marque · LinkedIn',
+    shortDescription: "Film de marque pour Odres, diffusé sur LinkedIn.",
+    description: "L'Odres (Observatoire du droit de la recherche en santé) travaille sur des sujets complexes et essentiels. Des enjeux qui concernent tout le monde mais que peu de gens comprennent vraiment. Le défi vidéo était là : rendre accessible ce qui est technique, et vivant ce qui est juridique.",
     realisation: "Pre-production avec storyboard et reperage de nuit, tournage en camera mobile avec eclairage contraste, puis post-production axee sur le rythme, le sound design et l'etalonnage neon.",
     roles: ['Realisateur', 'Chef operateur', 'Monteur'],
-    coverImage: 'https://picsum.photos/id/1/1920/1080',
+    videoCount: '4 videos LinkedIn',
+    totalViews: '5 000',
+    collaborationTime: '3 mois',
+    videoSrc: '/videos/odres-reels.mp4',
+    coverImage: '/images/odres-logo.jpg',
     youtubeId: 'FbyWNAXJoJU',
     gallery: [
       'https://picsum.photos/id/2/800/600',
@@ -29,43 +34,46 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: 'echoes-of-silence',
-    title: 'Echoes of Silence',
-    year: '2023',
-    client: 'Sony Music',
-    director: 'Côme Guesclin',
-    category: 'Clip',
-    shortDescription: "Un voyage visuel abstrait explorant le deuil et l'acceptation à travers la danse.",
-    description: "Un voyage visuel abstrait explorant le deuil et l'acceptation a travers la danse et des compositions architecturales tranchantes.",
-    realisation: "Direction artistique minimaliste, chorgraphie preparee en pre-vis, captation en plans longs puis montage elliptique pour soutenir la progression emotionnelle.",
-    roles: ['Realisateur', 'Etalonneur'],
-    coverImage: 'https://picsum.photos/id/10/1920/1080',
+    slug: 'morgan-kirch',
+    title: 'Morgan Kirch',
+    year: '2024',
+    client: 'Morgan Kirch',
+    director: 'Côme Roche',
+    category: 'Mode',
+    shortDescription: "Série de reels mode pour Morgan Kirch — direction artistique, montage et étalonnage.",
+    description: "Morgan Kirch, c'est une maison de mode installée dans le 6e arrondissement de Lyon. Un univers précis, des collections qui ont un point de vue. Le genre d'endroit où l'image doit être irréprochable parce que tout le reste l'est aussi.",
+    realisation: "Tournage en lumière naturelle et artificielle, écriture des formats pensée pour le scroll vertical, montage rythmique et étalonnage soigné pour coller à l'univers de la marque.",
+    roles: ['Realisateur', 'Etalonneur', 'Monteur'],
+    videoCount: '70',
+    totalViews: '450 000',
+    collaborationTime: '2 ans et demi',
+    videoSrc: '/videos/morgan-kirch-reels.mp4',
+    coverImage: '/images/morgan-kirch-logo.png',
     youtubeId: '_QmTybI_Odc',
     gallery: [
       'https://picsum.photos/id/11/800/600',
       'https://picsum.photos/id/12/800/600'
     ],
-    award: 'Best Music Video - Cannes Short Festival',
+    award: '',
     rating: 5,
-    testimonials: [
-      {
-        text: "Émotion brute et direction artistique exceptionnelle.",
-        source: "Sony Music Creative Director"
-      }
-    ]
+    testimonials: []
   },
   {
     slug: 'urban-flow',
-    title: 'Urban Flow',
-    year: '2024',
-    client: 'Nike',
+    title: 'Filos',
+    year: '2023',
+    client: 'Filos',
     director: 'Côme Guesclin',
-    category: 'Contenu de marque',
-    shortDescription: "Capturer l'énergie brute des coureurs urbains à Tokyo à l'aube.",
-    description: "Capturer l'energie brute des coureurs urbains a Tokyo a l'aube. Coupes rapides, camera a l'epaule et design sonore authentique.",
-    realisation: "Repere des parcours avant l'aube, tournage run-and-gun a l'epaule, plans details en haute cadence, puis montage dynamique synchronise sur la respiration des athletes.",
-    roles: ['Realisateur', 'Monteur'],
-    coverImage: 'https://picsum.photos/id/20/1920/1080',
+    category: 'Vie associative',
+    shortDescription: "Filos n'est pas un client comme les autres, j'en suis co-fondateur.",
+    description: "Filos n'est pas un client comme les autres, j'en suis co-fondateur. Avec une dizaine de personnes, on a construit l'association depuis le debut. Aujourd'hui, je gere toute la communication video et les reseaux sociaux : ce qui se voit, ce qui se partage, ce qui donne envie de rejoindre la communaute.",
+    realisation: "La direction artistique visuelle, c'est mon terrain. Chaque Reel, chaque film de marque est pense pour que Filos ressemble a ce qu'elle est vraiment, vivante, collective, ancree dans le sport et la culture a Annecy.",
+    roles: ['Responsable de communication', 'Realisateur video'],
+    videoCount: '65',
+    totalViews: '270 000',
+    collaborationTime: '1 an et demi',
+    videoSrc: '/videos/urbanflow-reels.mp4',
+    coverImage: '/images/filos/logo-typo-blanc.png',
     youtubeId: 'kJQP7kiw5Fk',
     gallery: [
       'https://picsum.photos/id/21/800/600',
@@ -75,27 +83,32 @@ export const projects: Project[] = [
     rating: 5,
     testimonials: [
       {
-        text: "Authenticité et dynamisme captés avec précision.",
-        source: "Nike Sports Marketing"
+        text: "Pas une association qui communique. Une association qui raconte.",
+        source: "Association Filos"
       }
     ]
   },
   {
     slug: 'craftsman',
-    title: 'The Craftsman',
-    year: '2022',
-    client: 'Rolex',
+    title: 'Layko',
+    year: '2019',
+    client: 'Layko',
     director: 'Côme Guesclin',
-    category: 'Documentaire',
-    shortDescription: "Un court documentaire calme et observateur sur un maître horloger.",
-    description: "Un court documentaire calme et observateur sur un maitre horloger. Macro cinematographie et ambiances sonores ASMR.",
+    category: 'Musique',
+    format: 'Clip musical · Contenu réseaux · Lyon',
+    shortDescription: "Clip musical et contenus réseaux pour Layko, artiste rap lyonnais.",
+    description: "Un artiste rap, c'est une vision. Un clip, c'est la traduction de cette vision en images, et ça ne s'improvise pas. Le travail avec Layko a commencé par une écoute : comprendre l'univers, les références, ce que la musique dit avant même que les mots arrivent.",
     realisation: "Preparation technique macro, lumiere douce en source unique, prise de son de precision en atelier, et montage contemplatif pour valoriser chaque geste.",
     roles: ['Chef operateur', 'Realisateur'],
-    coverImage: 'https://picsum.photos/id/30/1920/1080',
+    videoCount: '3 clips + 10 reels',
+    totalViews: '100 000',
+    collaborationTime: '2 ans',
+    videoSrc: '/videos/layko-reels.mp4',
+    coverImage: '/images/layko-cover.png',
     youtubeId: '3JZ_D3ELwOQ',
     gallery: [
-      'https://picsum.photos/id/31/800/600',
-      'https://picsum.photos/id/32/800/600'
+      '/images/layko-gallery-1.jpg',
+      '/images/layko-gallery-2.jpg'
     ],
     award: 'Heritage Film Award - Berlin',
     rating: 5,
@@ -107,43 +120,53 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: 'midnight-sun',
-    title: 'Midnight Sun',
-    year: '2023',
-    client: 'Visit Norway',
+    slug: 'marcapar',
+    title: 'marcapar',
+    year: '2024',
+    client: 'marcapar',
     director: 'Côme Guesclin',
-    category: 'Publicite',
-    shortDescription: "Campagne touristique promouvant les aurores boréales en conditions extrêmes.",
-    description: "Campagne touristique promouvant les aurores boreales. Tourne sur place dans des conditions extremes.",
-    realisation: "Planification meteo quotidienne, tournage hybride sol et drone en environnement froid, puis etalonnage pour conserver la texture naturelle des nuits polaires.",
-    roles: ['Realisateur', 'Pilote drone'],
-    coverImage: 'https://picsum.photos/id/40/1920/1080',
+    category: 'Coloration végétale',
+    format: 'Reels · Interviews · Vidéos e-learning',
+    shortDescription: "Marcapar est le pionnier français de la coloration végétale professionnelle.",
+    description: "Marcapar est le pionnier français de la coloration végétale professionnelle , une marque fondée en 1991, basée dans l'ouest lyonnais, avec plus de 850 coiffeurs partenaires en France. Un univers technique, exigeant, et profondément humain.",
+    realisation: "Depuis 2 ans, j'interviens régulièrement à chaque étape de leur communication vidéo.",
+    roles: ['Realisateur', 'Chef operationelle', 'Monteur'],
+    videoCount: '10 reels + 15 tutos pro site',
+    totalViews: '150 000',
+    collaborationTime: '2 ans et demi',
+    videoSrc: '/videos/marcapar-reels.mp4',
+    coverImage: '/images/marcapar-logo.png',
     youtubeId: 'V-_O7nl0Ii0',
     gallery: [
       'https://picsum.photos/id/41/800/600',
       'https://picsum.photos/id/42/800/600'
     ],
-    award: 'Tourism Excellence Award',
+    award: 'Coloration vegetale communication',
     rating: 5,
     testimonials: [
       {
-        text: "Paysages époustouflants et storytelling captivant.",
-        source: "Visit Norway Board"
+        text: "Des contenus pédagogiques clairs et une image de marque fidèle à notre exigence.",
+        source: "marcapar"
       }
     ]
   },
   {
     slug: 'vogue-cover',
-    title: 'September Issue',
-    year: '2023',
-    client: 'Vogue',
+    title: 'Tatiane de Freitas',
+    year: '2024',
+    client: 'Tatiane de Freitas',
     director: 'Côme Guesclin',
-    category: 'Contenu de marque',
-    shortDescription: "Les coulisses du shooting de couverture avec élégance et rythme.",
-    description: "Les coulisses du shooting de couverture. Mode, elegance et rythme.",
-    realisation: "Coordination avec l'equipe editoriale, eclairage beauty controle, mouvements de camera fluides et montage cadance pour melanger backstage et images finalisees.",
-    roles: ['Monteur', 'Etalonneur'],
-    coverImage: 'https://picsum.photos/id/50/1920/1080',
+    category: 'Mode',
+    format: 'Film de marque · Reels',
+    shortDescription: "Tatiane de Freitas crée des maillots de bain depuis 2015 depuis son showroom du 6e arrondissement de Lyon.",
+    description: "Tatiane de Freitas crée des maillots de bain depuis 2015 depuis son showroom du 6e arrondissement de Lyon. Derrière la marque, il y a une vraie histoire, celle d'une Brésilienne arrivée à Lyon qui a construit quelque chose qui lui ressemble : solaire, exigeant, féminin. 10 ans de marque, une clientèle fidèle, et un univers visuel fort à restituer.",
+    realisation: "L'enjeu était de faire coexister deux identités dans une seule image, l'énergie brésilienne et l'élégance lyonnaise. Un film de marque pour poser l'univers, des Reels pour alimenter les réseaux et donner envie de passer au showroom.",
+    roles: ['Realisateur', 'Monteur'],
+    videoCount: '5',
+    totalViews: '20 000',
+    collaborationTime: '1 an',
+    videoSrc: '/videos/tatiane-reels.mp4',
+    coverImage: '/images/tatiane-cover.jpg',
     youtubeId: 'fJ9rUzIMcZQ',
     gallery: [
       'https://picsum.photos/id/51/800/600',
@@ -153,23 +176,28 @@ export const projects: Project[] = [
     rating: 5,
     testimonials: [
       {
-        text: "Cinématographie luxueuse et direction d'art irréprochable.",
-        source: "Vogue Editorial"
+        text: "Une vision authentique de la marque, entre Rio et Lyon.",
+        source: "Tatiane de Freitas"
       }
     ]
   },
   {
     slug: 'tech-vision',
-    title: 'Tech Vision',
+    title: "Carnet d'une Couturière",
     year: '2024',
-    client: 'Samsung',
+    client: "Carnet d'une Couturière",
     director: 'Côme Guesclin',
-    category: 'Publicite',
-    shortDescription: "Reveal produit pour la nouvelle gamme pliable avec CGI et précision studio.",
-    description: "Reveal produit pour la nouvelle gamme pliable. Integration CGI et eclairage studio propre.",
-    realisation: "Previs technique des mouvements, tournage packshot en studio, integration CGI sur tracking propre et compositing final avec textures produit fideles.",
-    roles: ['Realisateur'],
-    coverImage: 'https://picsum.photos/id/60/1920/1080',
+    category: 'Mode',
+    format: 'Film de collection · Reels',
+    shortDescription: "Film de collection et Reels pour Carnet d'une Couturière.",
+    description: "Une couturière qui sort une collection, c'est des mois de travail qui aboutissent en quelques pièces. Ce film avait une mission simple : leur donner la meilleure image possible.",
+    realisation: "Pas un documentaire sur le métier mais un film de collection, au sens propre. Le vêtement au centre, filmé avec attention et une direction visuelle claire.",
+    roles: ['Realisateur', 'Monteur'],
+    videoCount: '5',
+    totalViews: '80 000',
+    collaborationTime: '1 an et demi',
+    videoSrc: '/videos/couturiere-reels.mp4',
+    coverImage: '/images/couturiere-cover.jpg',
     youtubeId: 'l9PxOanFjxQ',
     gallery: [
       'https://picsum.photos/id/61/800/600',
@@ -179,8 +207,8 @@ export const projects: Project[] = [
     rating: 5,
     testimonials: [
       {
-        text: "Innovation VFX et présentation produit paradigmatique.",
-        source: "Samsung Global Marketing"
+        text: "Un film qui rend vraiment justice au travail derrière chaque pièce.",
+        source: "Carnet d'une Couturière"
       }
     ]
   },

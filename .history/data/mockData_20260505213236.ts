@@ -1,0 +1,254 @@
+import { Project, Service, Testimonial } from '../types';
+
+export const projects: Project[] = [
+  {
+    slug: 'neon-drifter',
+    title: 'Odres',
+    year: '2026',
+    client: 'Odres',
+    director: 'Côme Guesclin',
+    category: 'Droit de la santé',
+    format: 'Film de marque · LinkedIn',
+    shortDescription: "Film de marque pour Odres, diffusé sur LinkedIn.",
+    description: "Un spot publicitaire nerveux mettant en scene la nouvelle gamme electrique dans une ville dystopique au neon. L'objectif etait de marier heritage et futurisme.",
+    realisation: "Pre-production avec storyboard et reperage de nuit, tournage en camera mobile avec eclairage contraste, puis post-production axee sur le rythme, le sound design et l'etalonnage neon.",
+    roles: ['Realisateur', 'Chef operateur', 'Monteur'],
+    coverImage: 'https://picsum.photos/id/1/1920/1080',
+    youtubeId: 'FbyWNAXJoJU',
+    gallery: [
+      'https://picsum.photos/id/2/800/600',
+      'https://picsum.photos/id/3/800/600',
+      'https://picsum.photos/id/4/800/600'
+    ],
+    award: 'Automotive Innovation Award',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Innovation visuelle et design futuriste impeccable.",
+        source: "Porsche Marketing Team"
+      }
+    ]
+  },
+  {
+    slug: 'morgan-kirch',
+    title: 'Morgan Kirch',
+    year: '2024',
+    client: 'Morgan Kirch',
+    director: 'Côme Roche',
+    category: 'Mode',
+    shortDescription: "Série de reels mode pour Morgan Kirch — direction artistique, montage et étalonnage.",
+    description: "Morgan Kirch, c'est une maison de mode installée dans le 6e arrondissement de Lyon. Un univers précis, des collections qui ont un point de vue. Le genre d'endroit où l'image doit être irréprochable parce que tout le reste l'est aussi.",
+    realisation: "Tournage en lumière naturelle et artificielle, écriture des formats pensée pour le scroll vertical, montage rythmique et étalonnage soigné pour coller à l'univers de la marque.",
+    roles: ['Realisateur', 'Etalonneur', 'Monteur'],
+    coverImage: '/images/morgan-kirch-logo.png',
+    youtubeId: '_QmTybI_Odc',
+    gallery: [
+      'https://picsum.photos/id/11/800/600',
+      'https://picsum.photos/id/12/800/600'
+    ],
+    award: '',
+    rating: 5,
+    testimonials: []
+  },
+  {
+    slug: 'urban-flow',
+    title: 'Filos',
+    year: '2023',
+    client: 'Filos',
+    director: 'Côme Guesclin',
+    category: 'Vie associative',
+    shortDescription: "Filos n'est pas un client comme les autres, j'en suis co-fondateur.",
+    description: "Filos n'est pas un client comme les autres, j'en suis co-fondateur. Avec une dizaine de personnes, on a construit l'association depuis le debut. Aujourd'hui, je gere toute la communication video et les reseaux sociaux : ce qui se voit, ce qui se partage, ce qui donne envie de rejoindre la communaute.",
+    realisation: "La direction artistique visuelle, c'est mon terrain. Chaque Reel, chaque film de marque est pense pour que Filos ressemble a ce qu'elle est vraiment, vivante, collective, ancree dans le sport et la culture a Annecy.",
+    roles: ['Responsable de communication', 'Realisateur video'],
+    coverImage: '/images/filos/logo-typo-blanc.png',
+    youtubeId: 'kJQP7kiw5Fk',
+    gallery: [
+      'https://picsum.photos/id/21/800/600',
+      'https://picsum.photos/id/22/800/600'
+    ],
+    award: 'Spirit of Sport Recognition',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Pas une association qui communique. Une association qui raconte.",
+        source: "Association Filos"
+      }
+    ]
+  },
+  {
+    slug: 'craftsman',
+    title: 'The Craftsman',
+    year: '2022',
+    client: 'Rolex',
+    director: 'Côme Guesclin',
+    category: 'Documentaire',
+    shortDescription: "Un court documentaire calme et observateur sur un maître horloger.",
+    description: "Un court documentaire calme et observateur sur un maitre horloger. Macro cinematographie et ambiances sonores ASMR.",
+    realisation: "Preparation technique macro, lumiere douce en source unique, prise de son de precision en atelier, et montage contemplatif pour valoriser chaque geste.",
+    roles: ['Chef operateur', 'Realisateur'],
+    coverImage: 'https://picsum.photos/id/30/1920/1080',
+    youtubeId: '3JZ_D3ELwOQ',
+    gallery: [
+      'https://picsum.photos/id/31/800/600',
+      'https://picsum.photos/id/32/800/600'
+    ],
+    award: 'Heritage Film Award - Berlin',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Excellence technique et respect du sujet.",
+        source: "Rolex Production"
+      }
+    ]
+  },
+  {
+    slug: 'midnight-sun',
+    title: 'Midnight Sun',
+    year: '2023',
+    client: 'Visit Norway',
+    director: 'Côme Guesclin',
+    category: 'Publicite',
+    shortDescription: "Campagne touristique promouvant les aurores boréales en conditions extrêmes.",
+    description: "Campagne touristique promouvant les aurores boreales. Tourne sur place dans des conditions extremes.",
+    realisation: "Planification meteo quotidienne, tournage hybride sol et drone en environnement froid, puis etalonnage pour conserver la texture naturelle des nuits polaires.",
+    roles: ['Realisateur', 'Pilote drone'],
+    coverImage: 'https://picsum.photos/id/40/1920/1080',
+    youtubeId: 'V-_O7nl0Ii0',
+    gallery: [
+      'https://picsum.photos/id/41/800/600',
+      'https://picsum.photos/id/42/800/600'
+    ],
+    award: 'Tourism Excellence Award',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Paysages époustouflants et storytelling captivant.",
+        source: "Visit Norway Board"
+      }
+    ]
+  },
+  {
+    slug: 'vogue-cover',
+    title: 'September Issue',
+    year: '2023',
+    client: 'Vogue',
+    director: 'Côme Guesclin',
+    category: 'Contenu de marque',
+    shortDescription: "Les coulisses du shooting de couverture avec élégance et rythme.",
+    description: "Les coulisses du shooting de couverture. Mode, elegance et rythme.",
+    realisation: "Coordination avec l'equipe editoriale, eclairage beauty controle, mouvements de camera fluides et montage cadance pour melanger backstage et images finalisees.",
+    roles: ['Monteur', 'Etalonneur'],
+    coverImage: 'https://picsum.photos/id/50/1920/1080',
+    youtubeId: 'fJ9rUzIMcZQ',
+    gallery: [
+      'https://picsum.photos/id/51/800/600',
+      'https://picsum.photos/id/52/800/600'
+    ],
+    award: 'Fashion Film of the Year',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Cinématographie luxueuse et direction d'art irréprochable.",
+        source: "Vogue Editorial"
+      }
+    ]
+  },
+  {
+    slug: 'tech-vision',
+    title: 'Tech Vision',
+    year: '2024',
+    client: 'Samsung',
+    director: 'Côme Guesclin',
+    category: 'Publicite',
+    shortDescription: "Reveal produit pour la nouvelle gamme pliable avec CGI et précision studio.",
+    description: "Reveal produit pour la nouvelle gamme pliable. Integration CGI et eclairage studio propre.",
+    realisation: "Previs technique des mouvements, tournage packshot en studio, integration CGI sur tracking propre et compositing final avec textures produit fideles.",
+    roles: ['Realisateur'],
+    coverImage: 'https://picsum.photos/id/60/1920/1080',
+    youtubeId: 'l9PxOanFjxQ',
+    gallery: [
+      'https://picsum.photos/id/61/800/600',
+      'https://picsum.photos/id/62/800/600'
+    ],
+    award: 'Tech Product Launch Excellence',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Innovation VFX et présentation produit paradigmatique.",
+        source: "Samsung Global Marketing"
+      }
+    ]
+  },
+  {
+    slug: 'roots',
+    title: 'Roots',
+    year: '2022',
+    client: 'Indie Artist',
+    director: 'Côme Guesclin',
+    category: 'Clip',
+    shortDescription: "Clip narratif tourné en 16mm avec une approche cinématographique intemporelle.",
+    description: "Clip narratif tourne en 16 mm.",
+    realisation: "Decoupage narratif scene par scene, tournage argentique 16 mm avec ratio maitrise, puis telecine et etalonnage pour conserver le grain organique.",
+    roles: ['Realisateur', 'Chef operateur'],
+    coverImage: 'https://picsum.photos/id/70/1920/1080',
+    youtubeId: 'hTWKbfoikeg',
+    gallery: [
+      'https://picsum.photos/id/71/800/600',
+      'https://picsum.photos/id/72/800/600'
+    ],
+    award: 'Indie Film Recognition',
+    rating: 5,
+    testimonials: [
+      {
+        text: "Authenticité du format 16mm et sensibilité narrative.",
+        source: "Indie Artist Collective"
+      }
+    ]
+  }
+];
+
+export const services: Service[] = [
+  {
+    title: 'Realisation',
+    description: "Direction artistique du concept au montage final. Je tiens la barre creative pour garantir impact et emotion.",
+    deliverables: ['Concept creatif', 'Storyboard', 'Direction plateau']
+  },
+  {
+    title: 'Direction de la photographie',
+    description: "Construire le langage visuel avec la lumiere, la composition et le mouvement. Chaque plan est une image.",
+    deliverables: ['Plan lumiere', 'Operation camera', 'Choix des optiques']
+  },
+  {
+    title: 'Post-production',
+    description: "Le moment ou tout se joue. Rythme, montage, etalonnage et design sonore pour sublimer les images.",
+    deliverables: ['Montage', 'Etalonnage', 'Design sonore']
+  }
+];
+
+export const testimonials: Testimonial[] = [
+  {
+    name: 'Clefs d\'Or',
+    role: '',
+    company: '',
+    text: "Coucou Côme, Je ne sais pas comment te remercier pour tout ! La vidéo est extraordinaire. Bravo !!! MERCI"
+  },
+  {
+    name: 'Comité Miss Rhône-Alpes',
+    role: 'pour',
+    company: 'Miss France',
+    text: "Je suis vraiment ravie de cette collaboration. Tes vidéos ont été totalement à la hauteur de nos attentes, nous sommes entièrement satisfaits. Merci 🙏"
+  },
+  {
+    name: 'Nessa Buonomo',
+    role: '',
+    company: '',
+    text: "J'ai fait appel à Côme pour réaliser la vidéo de présentation de mon studio et je suis ravie du résultat. Il a su comprendre notre univers et le traduire en images avec beaucoup de justesse. La qualité du rendu est impeccable, et le processus de travail a été fluide et agréable. Je recommande vivement ses services."
+  },
+  {
+    name: 'VALORIA',
+    role: '',
+    company: '',
+    text: "Je tenais à vous remercier pour la qualité de votre travail tant sur le plan artistique que sur le plan organisationnel. Les premiers retours que nous avons eu de vos vidéos sont très positifs, le format, la mise en scène, et le contenu ayant été mis en avant."
+  }
+];

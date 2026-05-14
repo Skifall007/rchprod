@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-[#050505] text-[#F2F2F0] antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Côme Roche | Réalisateur visuel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: '#050505',
+              surface: '#121212',
+              primary: '#F2F2F0',
+              accent: '#0040ff',
+              secondary: '#888888',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            cursor: {
+              none: 'none',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      /* Hide scrollbar for IE, Edge and Firefox */
+      .no-scrollbar {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+      }
+      
+      ::selection {
+        background-color: #0040ff;
+        color: #ffffff;
+      }
+
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+      .animate-scroll {
+        animation-name: scroll;
+        animation-duration: var(--logo-scroll-duration, 36s);
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+
+      /* Accessibility: Disable animations for users who prefer reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        /* Disable specific animations for feedback section */
+        .feedback-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: blur(0) !important;
+        }
+
+        .feedback-card-inner:hover {
+          transform: none !important;
+        }
+
+        /* Stop horizontal scroll animation */
+        [style*="animate"] {
+          animation: none !important;
+        }
+      }
+
+      /* ========================================
+         WEBFLOW-STYLE TESTIMONIALS ANIMATIONS
+         ======================================== */
+
+      /* Initial hidden state for reveal elements */
+      .feedback-reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Visible state when scrolled into view */
+      .feedback-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Stagger delay for cards */
+      .feedback-card {
+        transition-delay: var(--delay, 0ms);
+      }
+
+      /* Card hover effect */
+      .feedback-card-inner {
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .feedback-card-inner:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+
+      /* ========================================
+         SECTION REVEAL ANIMATIONS
+         ======================================== */
+
+      /* Initial hidden state for generic sections */
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--delay, 0ms);
+      }
+
+      /* Visible state when scrolled into view */
+      .reveal-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.33.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

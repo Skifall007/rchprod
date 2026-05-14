@@ -11,8 +11,8 @@ const Navbar: React.FC = () => {
 
   const links = [
     { name: 'Projets', path: '/work' },
-    { name: 'Services', path: '/services' },
-    { name: 'A propos', path: '/about' },
+    { name: 'Avocats', path: '/avocats' },
+    { name: 'Moi', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];
 

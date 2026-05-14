@@ -1,0 +1,71 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: #050505;
+  color: #F2F2F0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Video optimization for autoplay - CRITICAL for compatibility */
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-playsinline: true;
+  playsinline: true;
+  /* Ensure video doesn't get distorted */
+  object-fit: cover;
+  /* Hardware acceleration */
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Video container optimization */
+video[autoplay] {
+  -webkit-appearance: none;
+  appearance: none;
+  /* Force GPU acceleration */
+  will-change: transform;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure proper rendering for animations */
+* {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Selection color */
+::selection {
+  background-color: #0040ff;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #0040ff;
+  color: #ffffff;
+}
+
+/* Fix for webkit browsers autoplay */
+@media (prefers-reduced-motion: no-preference) {
+  video {
+    animation-play-state: running;
+  }
+}
+

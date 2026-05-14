@@ -4,7 +4,6 @@ import { AnimatePresence } from 'framer-motion';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import Loader from './components/Loader';
 
 import Home from './pages/Home';
@@ -13,6 +12,9 @@ import ProjectDetail from './pages/ProjectDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Services from './pages/Services';
+import Avocats from './pages/Avocats';
+import Projects from './pages/Projects';
+import ProjectClientDetail from './pages/ProjectClientDetail';
 
 const AppContent: React.FC = () => {
   const location = useLocation();
@@ -27,6 +29,9 @@ const AppContent: React.FC = () => {
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Work />} />
             <Route path="/project/:slug" element={<ProjectDetail />} />
+            <Route path="/projets" element={<Projects />} />
+            <Route path="/projets/:slug" element={<ProjectClientDetail />} />
+            <Route path="/avocats" element={<Avocats />} />
             <Route path="/services" element={<Services />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
@@ -56,10 +61,6 @@ const App: React.FC = () => {
         
         {!loading && (
             <>
-                {/* Hide custom cursor on touch devices via CSS media query usually, handled via JS logic inside component */}
-                <div className="hidden md:block">
-                  <CustomCursor />
-                </div>
                 <AppContent />
                 <Footer />
             </>

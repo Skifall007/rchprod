@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "title": "Inventaire des assets - Site portfolio Come (réalisateur vidéo)",
+    "owner": "Hugo Fernandes",
+    "generatedAt": "2026-05-03",
+    "rootFolder": "/Users/hugofernandes/Documents/Come site",
+    "framework": "React / Next.js",
+    "notes": "Tous les chemins sont relatifs au dossier 'Come site/'. Pour Next.js, copier les fichiers dans /public puis référencer sans le slash initial. Pour React/Vite, importer depuis src/assets ou utiliser le dossier public."
+  },
+
+  "logoVariants": {
+    "description": "Trois déclinaisons disponibles pour chaque logo client",
+    "variants": [
+      { "key": "original", "folder": "-LOGO ++/", "usage": "Couleurs d'origine, fond transparent quand possible — pour les pages projet où la marque est mise en avant." },
+      { "key": "blue",     "folder": "-LOGO ++/blue/", "usage": "Logos teintés en bleu (charte du site) — pour la grille 'Ils m'ont fait confiance' sur fond clair." },
+      { "key": "blueUniform", "folder": "-LOGO ++/blue/uniforme/", "usage": "Logos bleus normalisés à une taille/proportion identique — pour le carrousel défilant (marquee) où l'alignement visuel doit être parfait." }
+    ]
+  },
+
+  "projects": [
+    {
+      "id": "filos",
+      "slug": "filos",
+      "name": "Fílos",
+      "tags": ["Sport", "Association", "Annecy"],
+      "deliverables": "Reels · TikTok",
+      "city": "Annecy",
+      "duration": null,
+      "tagline": "Une association qui raconte, pas qui communique.",
+      "intro": "Fílos n'est pas un client comme les autres, j'en suis co-fondateur.",
+      "description": "Avec une dizaine de personnes, on a construit l'association depuis le début. Aujourd'hui, je gère toute la communication vidéo et les réseaux sociaux : ce qui se voit, ce qui se partage, ce qui donne envie de rejoindre la communauté. La direction artistique visuelle, c'est mon terrain. Chaque Reel, chaque film de marque est pensé pour que Fílos ressemble à ce qu'elle est vraiment, vivante, collective, ancrée dans le sport et la culture à Annecy.",
+      "highlight": "Co-fondateur — direction artistique complète",
+      "media": {
+        "videoMain":  "FILOS/site - filos.mp4",
+        "videoReels": "FILOS/site - filos - reels.mp4",
+        "logos": [
+          "FILOS/LOGO BLEU.png",
+          "FILOS/LOGO BLANC.png",
+          "FILOS/LOGO + TYPO BLANC.png",
+          "FILOS/LOGO +TYPO.png",
+          "FILOS/BLEU LOGO MENTHON EN ROSE.png"
+        ]
+      }
+    },
+
+    {
+      "id": "layko",
+      "slug": "layko",
+      "name": "Layko",
+      "tags": ["Musique", "Rap", "Lyon"],
+      "deliverables": "Clip musical · Contenu réseaux",
+      "city": "Lyon",
+      "duration": null,
+      "tagline": "Une vision traduite en images.",
+      "intro": "Un artiste rap, c'est une vision. Un clip, c'est la traduction de cette vision en images — et ça ne s'improvise pas.",
+      "description": "Le travail avec Layko a commencé par une écoute : comprendre l'univers, les références, ce que la musique dit avant même que les mots arrivent. L'objectif n'était pas de faire un clip qui ressemble à tous les autres clips. C'était de créer quelque chose d'immédiatement reconnaissable — dans la lumière, le montage, le rythme des coupes. Des contenus réseaux en parallèle : extraits, teasers, formats courts pensés pour vivre sur Instagram.",
+      "highlight": "Direction artistique d'un univers musical",
+      "media": {
+        "videoMain":  "LAYKO/Layko site gloabl.mp4",
+        "videoReels": "LAYKO/Layko - site - reels.mp4",
+        "logos": []
+      }
+    },
+
+    {
+      "id": "lcdc",
+      "slug": "le-carnet-d-une-couturiere",
+      "name": "Le carnet d'une couturière",
+      "tags": ["Mode", "Collection"],
+      "deliverables": "Film de collection · Reels",
+      "city": null,
+      "duration": null,
+      "tagline": "Le vêtement au centre.",
+      "intro": "Une couturière qui sort une collection, c'est des mois de travail qui aboutissent en quelques pièces. Ce film avait une mission simple : leur donner la meilleure image possible.",
+      "description": "Pas un documentaire sur le métier — un film de collection, au sens propre. Le vêtement au centre, filmé avec attention et une direction visuelle claire. Des Reels en déclinaison pour les réseaux, pensés pour capter l'attention et donner envie d'en voir plus.",
+      "highlight": "Film de collection couture",
+      "media": {
+        "videoMain":  "LE CARNET D'UNE COUTURIERE/LCDC - REELS GLOBAL.mov",
+        "videoReels": "LE CARNET D'UNE COUTURIERE/Le carnet d'une couturiere - site - reels.mp4",
+        "logos": []
+      }
+    },
+
+    {
+      "id": "marcapar",
+      "slug": "marcapar",
+      "name": "Marcapar",
+      "tags": ["Coloration végétale", "Lyon", "B2B"],
+      "deliverables": "Reels · Interviews · Vidéos e-learning",
+      "city": "Lyon",
+      "duration": "2 ans de collaboration",
+      "tagline": "Pionnier français de la coloration végétale.",
+      "intro": "Marcapar est le pionnier français de la coloration végétale professionnelle — une marque fondée en 1991, basée dans l'ouest lyonnais, avec plus de 850 coiffeurs partenaires en France.",
+      "description": "Un univers technique, exigeant, et profondément humain. Depuis 2 ans, j'interviens régulièrement à chaque étape de leur communication vidéo. Sorties produit, interviews de coiffeurs partenaires, interviews clients — autant de formats différents qui racontent l'expertise et les gens derrière la marque. Et en parallèle, toute une série de vidéos e-learning destinées aux futurs coiffeurs coloristes végétaux en formation au sein de l'Institution Végétale.",
+      "highlight": "2 ans · 850 coiffeurs partenaires · multi-formats",
+      "media": {
+        "videoMain":  "MARCAPAR/SITE - MARCAPAR.mov",
+        "videoReels": "MARCAPAR/Macapar - site  - reels.mp4",
+        "logos": [
+          "-LOGO ++/Marcapar - Logo Noir RVB.png",
+          "-LOGO ++/blue/nouveaux/Marcapar - Logo Noir RVB_BLEU.png",
+          "-LOGO ++/blue/uniforme/Marcapar - Logo Noir RVB_BLEU_UNIFORME.png"
+        ]
+      }
+    },
+
+    {
+      "id": "morgan-kirch",
+      "slug": "morgan-kirch",
+      "name": "Morgan Kirch",
+      "tags": ["Mode", "Maison lyonnaise", "Lyon 6e"],
+      "deliverables": "Film de collection · Reels",
+      "city": "Lyon 6e",
+      "duration": "2,5 ans",
+      "tagline": "Une collaboration qui dure.",
+      "intro": "Morgan Kirch, c'est une maison de mode installée dans le 6e arrondissement de Lyon. Un univers précis, des collections qui ont un point de vue.",
+      "description": "Le genre d'endroit où l'image doit être irréprochable parce que tout le reste l'est aussi. Depuis deux ans et demi, j'accompagne chaque sortie de collection — on en est à la sixième ensemble. Ce n'est pas une mission ponctuelle : c'est une relation de confiance qui se renforce à chaque projet.",
+      "highlight": "6 collections accompagnées sur 2,5 ans",
+      "media": {
+        "videoMain":  "MORGAN KIRCH/Site - Morgan kirch V2.mp4",
+        "videoReels": "MORGAN KIRCH/Morgan - site  - reels.mp4",
+        "logos": [
+          "MORGAN KIRCH/Logo en te╠éte Morgan Kirch Maison Franc╠ºaise.png",
+          "-LOGO ++/blue/nouveaux/Logo en te╠éte Morgan Kirch Maison Franc╠ºaise_BLEU.png",
+          "-LOGO ++/blue/uniforme/Logo en te╠éte Morgan Kirch Maison Franc╠ºaise_BLEU_UNIFORME.png"
+        ]
+      }
+    },
+
+    {
+      "id": "odres",
+      "slug": "odres",
+      "name": "Odres",
+      "tags": ["Droit", "Santé", "Association"],
+      "deliverables": "Film de marque · LinkedIn",
+      "city": null,
+      "duration": null,
+      "tagline": "Rendre accessible ce qui est technique.",
+      "intro": "L'Odres — Observatoire du droit de la recherche en santé — travaille sur des sujets complexes et essentiels.",
+      "description": "Des enjeux qui concernent tout le monde mais que peu de gens comprennent vraiment. Le défi vidéo était là : rendre accessible ce qui est technique, et vivant ce qui est juridique. Le film de marque devait donner un visage humain à l'association, poser sa mission en termes clairs, et donner envie d'en savoir plus.",
+      "highlight": "Vulgarisation d'un sujet juridique complexe",
+      "media": {
+        "videoMain":  "ODRES/SITE - ODRES.mov",
+        "videoReels": "ODRES/odres - site - reels.mp4",
+        "logos": [
+          "ODRES/Logo ODRES - fond bleu canard (1).jpg",
+          "-LOGO ++/Logo Observatoire du droit de la recherche en santé - ODRES.png",
+          "-LOGO ++/blue/Logo Observatoire du droit de la recherche en santé - ODRES_BLEU.png",
+          "-LOGO ++/blue/uniforme/Logo Observatoire du droit de la recherche en santé - ODRES_BLEU_UNIFORME.png"
+        ]
+      }
+    },
+
+    {
+      "id": "tatiane-de-freitas",
+      "slug": "tatiane-de-freitas",
+      "name": "Tatiane de Freitas",
+      "tags": ["Mode", "Beachwear", "Lyon 6e"],
+      "deliverables": "Film de marque · Reels",
+      "city": "Lyon 6e",
+      "duration": "10 ans de marque",
+      "tagline": "L'énergie brésilienne et l'élégance lyonnaise.",
+      "intro": "Tatiane de Freitas crée des maillots de bain depuis 2015 depuis son showroom du 6e arrondissement de Lyon.",
+      "description": "Derrière la marque, il y a une vraie histoire — celle d'une Brésilienne arrivée à Lyon qui a construit quelque chose qui lui ressemble : solaire, exigeant, féminin. 10 ans de marque, une clientèle fidèle, et un univers visuel fort à restituer. L'enjeu était de faire coexister deux identités dans une seule image — l'énergie brésilienne et l'élégance lyonnaise. Un film de marque pour poser l'univers, des Reels pour alimenter les réseaux et donner envie de passer au showroom.",
+      "highlight": "Film de marque + Reels showroom",
+      "media": {
+        "videoMain":  "TATIANE DE FREITAS/Tatiane - site.mp4",
+        "videoReels": "TATIANE DE FREITAS/Tatiane - site -reels.mp4",
+        "logos": [
+          "-LOGO ++/blue/tatianedefreitas.png",
+          "-LOGO ++/blue/uniforme/tatianedefreitas_BLEU_UNIFORME.png"
+        ]
+      }
+    },
+
+    {
+      "id": "mes-projets",
+      "slug": "mes-projets",
+      "name": "Mes projets",
+      "tags": ["Spec films", "Création libre"],
+      "deliverables": "Parfum · Mode · Sport documentaire",
+      "city": null,
+      "duration": null,
+      "tagline": "Ce qu'on choisit de faire quand personne ne nous dit quoi faire.",
+      "intro": "Il y a des films qu'on fait parce qu'on en a envie — pas parce qu'un client les a commandés. Ces projets-là sont les plus honnêtes.",
+      "description": "Parfum, mode, sport : trois univers, trois approches, une même exigence. Des spec films traités comme de vrais projets — avec un brief, une intention, une écriture visuelle assumée. Parce qu'un réalisateur se reconnaît aussi dans ce qu'il crée pour lui-même.",
+      "highlight": "Section 'créations personnelles' — vitrine de style",
+      "media": {
+        "videoMain": null,
+        "videoReels": null,
+        "logos": [],
+        "todo": "Aucune vidéo encore disponible dans le dossier — à intégrer plus tard."
+      }
+    }
+  ],
+
+  "trustedByLogos": {
+    "description": "Grille 'Ils m'ont fait confiance' — utiliser de préférence la version 'blueUniform' pour un alignement parfait dans un carrousel/marquee.",
+    "items": [
+      { "name": "Marcapar",          "blueUniform": "-LOGO ++/blue/uniforme/Marcapar - Logo Noir RVB_BLEU_UNIFORME.png",                                              "blue": "-LOGO ++/blue/nouveaux/Marcapar - Logo Noir RVB_BLEU.png",                              "original": "-LOGO ++/Marcapar - Logo Noir RVB.png" },
+      { "name": "Morgan Kirch",      "blueUniform": "-LOGO ++/blue/uniforme/Logo en te╠éte Morgan Kirch Maison Franc╠ºaise_BLEU_UNIFORME.png",                       "blue": "-LOGO ++/blue/nouveaux/Logo en te╠éte Morgan Kirch Maison Franc╠ºaise_BLEU.png",         "original": "-LOGO ++/Logo en te╠éte Morgan Kirch Maison Franc╠ºaise.png" },
+      { "name": "ODRES",             "blueUniform": "-LOGO ++/blue/uniforme/Logo Observatoire du droit de la recherche en santé - ODRES_BLEU_UNIFORME.png",          "blue": "-LOGO ++/blue/Logo Observatoire du droit de la recherche en santé - ODRES_BLEU.png",     "original": "-LOGO ++/Logo Observatoire du droit de la recherche en santé - ODRES.png" },
+      { "name": "Tatiane de Freitas","blueUniform": "-LOGO ++/blue/uniforme/tatianedefreitas_BLEU_UNIFORME.png",                                                     "blue": "-LOGO ++/blue/tatianedefreitas.png",                                                    "original": null },
+      { "name": "Crédit Mutuel Sud-Est", "blueUniform": "-LOGO ++/blue/uniforme/credit-mutuel-sud-est-1571391436-removebg-preview_BLEU_UNIFORME.png",                "blue": "-LOGO ++/blue/credit-mutuel-sud-est-1571391436-removebg-preview_BLEU.png",              "original": "-LOGO ++/credit-mutuel-sud-est-1571391436-removebg-preview.png" },
+      { "name": "GL Events",         "blueUniform": "-LOGO ++/blue/uniforme/logo-gl-events-rvb-1024x1024-removebg-preview_BLEU_UNIFORME.png",                       "blue": "-LOGO ++/blue/logo-gl-events-rvb-1024x1024-removebg-preview_BLEU.png",                  "original": "-LOGO ++/logo-gl-events-rvb-1024x1024-removebg-preview.png" },
+      { "name": "L'Açaïrie",         "blueUniform": "-LOGO ++/blue/uniforme/l'açaïrie-logo-vertical-full-color-rgb-900px-w-72ppi_BLEU_UNIFORME.png",                "blue": "-LOGO ++/blue/l'açaïrie-logo-vertical-full-color-rgb-900px-w-72ppi_BLEU.png",           "original": "-LOGO ++/l'açaïrie-logo-vertical-full-color-rgb-900px-w-72ppi.png" },
+      { "name": "INTL",              "blueUniform": "-LOGO ++/blue/uniforme/logo-intl_BLEU_UNIFORME.png",                                                            "blue": "-LOGO ++/blue/logo-intl_BLEU.png",                                                      "original": "-LOGO ++/logo-intl.jpg" },
+      { "name": "Miss Rhône-Alpes PMF", "blueUniform": "-LOGO ++/blue/uniforme/MissRhoneAlpesPMF-Blanc_BLEU_UNIFORME.png",                                          "blue": "-LOGO ++/blue/MissRhoneAlpesPMF-Blanc_BLEU.png",                                        "original": "-LOGO ++/MissRhoneAlpesPMF-Blanc.png" },
+      { "name": "Deschamps",         "blueUniform": "-LOGO ++/blue/uniforme/DESCHAMPS_BLEU_UNIFORME.png",                                                            "blue": "-LOGO ++/blue/DESCHAMPS_BLEU.png",                                                      "original": "-LOGO ++/DESCHAMPS.png" },
+      { "name": "IMG_7721 (à identifier)", "blueUniform": "-LOGO ++/blue/uniforme/IMG_7721-2048x1370_BLEU_UNIFORME.png",                                            "blue": "-LOGO ++/blue/IMG_7721-2048x1370_BLEU.png",                                             "original": "-LOGO ++/IMG_7721-2048x1370.jpg" },
+      { "name": "LOGO BLANC (à identifier)", "blueUniform": "-LOGO ++/blue/uniforme/LOGO BLANC FOND transparent  (2)_BLEU_UNIFORME.png",                            "blue": "-LOGO ++/blue/LOGO BLANC FOND transparent  (2)_BLEU.png",                               "original": "-LOGO ++/LOGO BLANC FOND transparent  (2).png" },
+      { "name": "LOGO + TYPO BLANC", "blueUniform": "-LOGO ++/blue/uniforme/LOGO + TYPO BLANC_BLEU_UNIFORME.png",                                                   "blue": "-LOGO ++/blue/nouveaux/LOGO + TYPO BLANC_BLEU.png",                                     "original": "-LOGO ++/LOGO + TYPO BLANC.png" },
+      { "name": "Logo marron",       "blueUniform": "-LOGO ++/blue/uniforme/logo-marron_BLEU_UNIFORME.png",                                                         "blue": "-LOGO ++/blue/nouveaux/logo-marron_BLEU.png",                                           "original": "-LOGO ++/logo-marron.png" }
+    ]
+  },
+
+  "avocatsOffer": {
+    "title": "Offre cabinets d'avocats",
+    "headline": "Votre expertise mérite d'être vue.",
+    "subheadline": "Une demi-journée de tournage. Des contenus LinkedIn professionnels, calibrés pour votre spécialité, prêts à publier pendant des semaines. Vous n'avez plus qu'à exercer.",
+    "cta": "Prendre contact",
+    "painPoints": [
+      { "title": "Des réseaux délaissés",          "text": "Un compte créé il y a deux ans, trois posts publiés, puis plus rien. Le quotidien a repris le dessus." },
+      { "title": "Pas le temps d'y penser",        "text": "Entre les dossiers, les audiences et les clients, la communication passe toujours en dernier." },
+      { "title": "Ne pas savoir quoi dire",        "text": "Filmer quoi ? Parler de quoi ? Sans méthode, la page blanche s'installe." },
+      { "title": "Une image qui ne rassure pas",   "text": "Des vidéos floues, mal cadrées, sans son — qui font plus de mal que de bien." }
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Avant le tournage — On apprend à vous connaître.",
+        "text": "Avant de poser une caméra, on travaille ensemble sur ce qui fait votre différence : spécialité, clients types, sujets de prédilection. On construit la stratégie éditoriale — thèmes, angles, hooks — pour que chaque vidéo serve un objectif précis.",
+        "tags": ["Questionnaire de cadrage", "Stratégie éditoriale", "Sélection des thèmes", "Écriture des hooks"]
+      },
+      {
+        "step": "02",
+        "title": "Le jour J — Une demi-journée dans votre cabinet.",
+        "text": "On vient à vous. La session est structurée pour maximiser le volume de contenus filmés — sans improvisation de votre part. Vous savez exactement ce qu'on filme, dans quel ordre, et pourquoi.",
+        "tags": ["Tournage au cabinet", "Cadrage professionnel", "Son traité", "Lumière maîtrisée"]
+      },
+      {
+        "step": "03",
+        "title": "Post-production — Montage, étalonnage, son. Vous ne touchez à rien.",
+        "text": "Chaque vidéo est montée, étalonnée et sonorisée. Livrée au format LinkedIn, prête à publier — avec légendes et planning de publication suggéré.",
+        "tags": ["Montage", "Étalonnage", "Sound design", "Sous-titres", "Format LinkedIn", "Planning fourni"]
+      }
+    ],
+    "dataMethod": {
+      "title": "Ce que LinkedIn ne vous dit pas. Nous, si.",
+      "intro": "Les statistiques basiques de LinkedIn (impressions, vues) ne suffisent pas pour savoir ce qui fonctionne vraiment. Notre outil d'analyse va plus loin — et c'est là que commence la vraie différence.",
+      "scriptsPitch": "Avant chaque session, on identifie les sujets les plus discutés dans votre branche juridique. Les scripts sont écrits à partir de ces données, puis adaptés à la voix et aux cas réels de votre cabinet.",
+      "comparison": {
+        "linkedin": ["Nombre d'impressions", "Nombre de vues", "Taux d'engagement global", "Évolution dans le temps"],
+        "ourMethod": ["Quel format performe le mieux pour vous", "Quel thème génère le plus d'engagement", "Quel hook accroche votre audience", "Ce qui marche en ce moment dans votre branche"]
+      },
+      "exampleStats": {
+        "topFormats": [{ "label": "Pédagogique", "rate": 6.1 }, { "label": "Storytelling", "rate": 4.8 }, { "label": "Facecam", "rate": 3.2 }],
+        "topThemes":  [{ "label": "Droit du sport", "rate": 5.9 }, { "label": "Contrats logiciels", "rate": 4.4 }, { "label": "Rupture de contrat", "rate": 3.7 }],
+        "topHooks":   [{ "label": "3 erreurs à éviter", "rate": 6.3 }, { "label": "Vrai ou faux", "rate": 5.1 }, { "label": "Combien vaut...", "rate": 4.2 }],
+        "insight": "Le format pédagogique avec un hook \"3 erreurs à éviter\" surperforme de 38 % sur votre audience. La prochaine session de tournage est calibrée en conséquence."
+      },
+      "exampleTopics": [
+        { "topic": "Un joueur peut-il signer un contrat sans son agent ?",          "domain": "Droit du sport · Contrats de représentation", "format": "storytelling", "hook": "beaucoup de gens se demandent..." },
+        { "topic": "3 erreurs à éviter dans un contrat de licence logicielle",      "domain": "Droit numérique · Propriété intellectuelle",   "format": "pédagogique", "hook": "3 erreurs à éviter" },
+        { "topic": "Saisir le juge, c'est gratuit ?",                                "domain": "Accès au droit · Idées reçues",                "format": "vrai ou faux", "hook": "idée reçue" },
+        { "topic": "Comment faire face à une rupture brutale de relation commerciale", "domain": "Droit commercial · Contentieux",            "format": "storytelling", "hook": "comment faire face à..." }
+      ]
+    },
+    "afterBenefits": [
+      { "title": "Une présence régulière",          "text": "Des contenus publiés sur la durée, sans effort de votre part." },
+      { "title": "Une image qui inspire confiance", "text": "Des vidéos professionnelles qui reflètent votre niveau d'expertise." },
+      { "title": "Des contenus qui s'améliorent",   "text": "Chaque session suivante est calibrée sur ce qui a fonctionné." },
+      { "title": "Une spécialité visible",          "text": "Vous devenez la référence LinkedIn de votre domaine juridique." },
+      { "title": "De nouveaux clients",             "text": "Des prospects qui vous connaissent avant même le premier appel." },
+      { "title": "Zéro gestion de votre part",      "text": "Tournage, montage, analyse, scripts. Vous vous concentrez sur le droit." }
+    ],
+    "pricing": {
+      "title": "Simple. Transparent. Sans surprise.",
+      "offerName": "Offre cabinet",
+      "summary": "½ journée de tournage · Analyse data · Scripts · Contenus LinkedIn clé en main",
+      "price": "— € HT",
+      "priceNote": "À compléter selon ta grille tarifaire",
+      "included": [
+        "Cadrage stratégique éditorial",
+        "Analyse des sujets tendance dans votre branche",
+        "Écriture des scripts adaptés à votre cabinet",
+        "½ journée de tournage au cabinet",
+        "Montage + étalonnage + son",
+        "Formats LinkedIn prêts à publier",
+        "Tableau de bord d'analyse des performances",
+        "Planning de publication fourni"
+      ],
+      "footer": "Déplacement inclus région lyonnaise · Devis sur mesure autres régions"
+    },
+    "testimonial": {
+      "name": "Advaloria",
+      "subtitle": "Cabinet d'avocats · Lyon",
+      "quote": "À compléter avec le témoignage d'Advaloria — en une ou deux phrases sur ce que la collaboration a changé concrètement pour eux.",
+      "todo": "À remplacer par le vrai témoignage une fois recueilli."
+    },
+    "faq": [
+      { "q": "Faut-il avoir de l'expérience devant une caméra ?", "a": "Non. On construit ensemble ce que vous allez dire, dans un cadre qui vous met à l'aise. Le tournage est guidé du début à la fin." },
+      { "q": "Comment vous trouvez les sujets qui marchent pour ma spécialité ?", "a": "On analyse les contenus juridiques les plus performants sur LinkedIn par domaine, format et hook. Combinée aux données réelles de votre compte, cette méthode identifie ce qui fait débat dans votre branche en ce moment." },
+      { "q": "Combien de vidéos sont livrées ?", "a": "Entre 10 et 20 contenus courts exploitables, selon votre spécialité, le nombre d'avocats filmés et les formats retenus." },
+      { "q": "Est-ce compatible avec les règles déontologiques des avocats ?", "a": "Oui. On travaille sur des contenus pédagogiques et informatifs dans le strict respect des règles de la profession. Pas de démarchage, pas de promesses de résultats." },
+      { "q": "Et après la première session, comment ça évolue ?", "a": "Les performances des premières vidéos alimentent la session suivante. Plus la collaboration dure, plus les contenus sont précis et performants." }
+    ],
+    "finalCta": {
+      "title": "Prêt à construire votre présence ?",
+      "text": "Une demi-journée suffit. On s'occupe du reste — du script à la publication.",
+      "label": "Prendre contact"
+    },
+    "showreelVideos": [
+      { "id": "olivier",   "name": "Olivier",   "file": "avocats/AD - 1 -  OLIVIER - 04.26 - V1.mp4" },
+      { "id": "mathieu",   "name": "Mathieu",   "file": "avocats/AD - 2 -  MATHIEU - 04.26 - V1.mp4" },
+      { "id": "anne-laure","name": "Anne-Laure","file": "avocats/AD - 3 -  ANNE-LAURE - 04.26 - V1.mp4" },
+      { "id": "kenny",     "name": "Kenny",     "file": "avocats/AD - 4 -  KENNY - 04.26 - V1.mp4" },
+      { "id": "marie",     "name": "Marie",     "file": "avocats/PUBLICIMES - MARIE 2 - V1.mp4",   "context": "Publicimes" },
+      { "id": "candice",   "name": "Candice",   "file": "avocats/PUBLICIMES - CANDICE 5 - V1.mp4", "context": "Publicimes" }
+    ],
+    "sourcePdf": "avocats/offre_avocats_v2.pdf",
+    "screenshot": "avocats/Capture d'écran 2026-04-27 111347.png"
+  },
+
+  "recommendations": {
+    "fileNaming": "Les noms actuels contiennent des espaces, accents et caractères spéciaux (╠é, ╠º) qui peuvent causer des bugs en prod. Renomme avant l'import : ex. 'morgan-kirch-logo.png', 'tatiane-de-freitas.png', 'lcdc-reels.mp4'.",
+    "videoEncoding": "Les .mov (LCDC, MARCAPAR, ODRES) doivent être ré-encodés en .mp4 (H.264) pour la compatibilité web. Ajouter aussi une version .webm pour de meilleures perfs. Cible : <10 Mo pour les hero, <30 Mo pour les film complets.",
+    "videoSizes": "Les vidéos brutes pèsent jusqu'à 645 Mo (MARCAPAR). Pour le web : compresser en H.264 1080p à ~3-5 Mbps + générer une poster image. Envisager un hébergement Mux/Cloudflare Stream/Bunny pour le streaming progressif.",
+    "logoStrategy": "Pour la grille 'Ils m'ont fait confiance', utilise EXCLUSIVEMENT le dossier '-LOGO ++/blue/uniforme/' — c'est le seul jeu où tous les logos sont normalisés à la même échelle visuelle. Pour les pages projet individuelles, utilise les versions originales.",
+    "missingProjects": "Aucune vidéo dans 'MES PROJETS' encore — prévoir un état vide ou cacher la section tant qu'il n'y a pas de contenu.",
+    "imagesToOptimize": "tatianedefreitas.png pèse 1,7 Mo et logo-intl.jpg 800 Ko — passer en WebP (~80-90 % plus léger) avant prod."
+  }
+}
