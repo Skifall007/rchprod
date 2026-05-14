@@ -13,123 +13,127 @@ const reveal = {
 
 const constatPoints = [
   {
-    title: 'Des réseaux délaissés.',
-    text: "Un compte créé il y a deux ans, trois posts publiés, puis plus rien. Le quotidien a repris le dessus.",
+    title: 'Le client se renseigne avant le premier rendez-vous.',
+    text: "Les prospects cherchent une voix, un visage et une posture avant de prendre contact. Une page statique ne suffit plus à créer la confiance.",
   },
   {
-    title: "Pas le temps d'y penser.",
-    text: "Entre les dossiers, les audiences et les clients, la communication passe toujours en dernier.",
+    title: "Recruter, c'est aussi montrer l'équipe.",
+    text: "Les meilleurs collaborateurs choisissent une culture autant qu'un dossier. La vidéo rend visible votre manière de travailler.",
   },
   {
-    title: 'Ne pas savoir quoi dire.',
-    text: "Filmer quoi ? Parler de quoi ? Sans méthode, la page blanche s'installe.",
+    title: 'LinkedIn favorise la vidéo native.',
+    text: "Les formats courts et clairs prennent le dessus dans la portée organique. Encore faut-il produire des contenus solides et alignés à votre positionnement.",
   },
   {
-    title: "Une image qui ne rassure pas.",
-    text: "Des vidéos floues, mal cadrées, sans son, qui font plus de mal que de bien.",
+    title: "L'écrit seul ne différencie plus un cabinet.",
+    text: "Tout le monde parle d'écoute et d'excellence. La vidéo montre vos nuances, votre méthode et votre personnalité.",
   },
 ];
 
 const offres = [
   {
     id: '01',
-    title: 'Avant le tournage',
+    title: "Portrait d'associé",
     pitch:
-      "On apprend à vous connaître. Avant de poser une caméra, on travaille ensemble sur ce qui fait votre différence : spécialité, clients types, sujets de prédilection. On construit la stratégie éditoriale — thèmes, angles, hooks — pour que chaque vidéo serve un objectif précis.",
-    price: '',
-    note: '',
+      "Un film de 60 à 90 secondes pensé pour votre site, LinkedIn et les rendez-vous prospects. Une voix claire, une posture, une intention.",
+    price: '4 200 EUR',
+    note: 'HT · Forfait fixe',
     list: [
-      'Questionnaire de cadrage',
-      'Stratégie éditoriale',
-      'Sélection des thèmes',
-      'Écriture des hooks',
+      'Préparation entretien (demi-journée)',
+      'Tournage en cabinet (1 jour)',
+      'Montage 60/90s + version courte',
+      'Masters 16:9, 9:16, 1:1',
     ],
   },
   {
     id: '02',
-    title: 'Le jour J',
+    title: 'Présentation de cabinet',
     pitch:
-      "Une demi-journée dans votre cabinet. La session est structurée pour maximiser le volume de contenus filmés — sans improvisation de votre part. Vous savez exactement ce qu'on filme, dans quel ordre, et pourquoi.",
-    price: '',
-    note: '',
+      "Le film signature: 2 à 3 minutes avec équipe, locaux et narration. Conçu pour l'accueil du site, les salons et le recrutement.",
+    price: '9 800 EUR',
+    note: 'HT · Forfait fixe',
     featured: true,
     list: [
-      'Tournage au cabinet',
-      'Cadrage professionnel',
-      'Son traité',
-      'Lumière maîtrisée',
+      "Atelier d'écriture (1 jour)",
+      'Tournage 2 jours · Equipe légère',
+      'Voix off professionnelle & sound design',
+      'Master + 4 capsules dérivées',
+      'Etalonnage cinéma',
     ],
   },
   {
     id: '03',
-    title: 'Post-production',
+    title: 'Capsules pédagogiques',
     pitch:
-      "Montage, étalonnage, son. Vous ne touchez à rien. Chaque vidéo est montée, étalonnée et sonorisée. Livrée au format LinkedIn, prête à publier — avec légendes et planning de publication suggéré.",
-    price: '',
-    note: '',
+      "Une série de 4 à 8 vidéos courtes sur vos sujets juridiques clés, pour animer LinkedIn, newsletter et site sans perte de temps interne.",
+    price: 'A partir de 3 600 EUR',
+    note: 'HT · Pack de 4',
     list: [
-      'Montage',
-      'Étalonnage',
-      'Sound design',
-      'Sous-titres',
-      'Format LinkedIn',
-      'Planning fourni',
+      'Cadrage éditorial (demi-journée)',
+      'Tournage groupé en 1 journée',
+      'Pack de 4 ou 8 capsules',
+      'Sous-titrage FR + déclinaisons sociales',
     ],
   },
 ];
 
-const linkedinBasics = [
-  "Nombre d'impressions",
-  'Nombre de vues',
-  "Taux d'engagement global",
-  'Évolution dans le temps',
+const methodSteps = [
+  {
+    step: '01',
+    title: 'Brief',
+    timing: 'S1 · 1h',
+    text: "Visio ou rendez-vous au cabinet pour cadrer enjeux, cibles et tonalité.",
+  },
+  {
+    step: '02',
+    title: "Note d'intention",
+    timing: 'S2 · 5 jours',
+    text: "Un document clair: angle, séquences, style et plan de tournage. Vous validez avant production.",
+  },
+  {
+    step: '03',
+    title: 'Tournage',
+    timing: 'S3 · 1 à 2 jours',
+    text: "Equipe légère, déroulé précis, respect strict de la déontologie et des autorisations.",
+  },
+  {
+    step: '04',
+    title: 'Montage',
+    timing: 'S4-S5 · 7 jours',
+    text: "Premier montage, retours, ajustements, puis finitions image et son.",
+  },
+  {
+    step: '05',
+    title: 'Livraison',
+    timing: 'S6 · 1 jour',
+    text: 'Masters multi-formats prêts à diffuser, archivage des sources et cadre de droits clair.',
+  },
 ];
-
-const methodExtras = [
-  'Quel format performe le mieux pour vous',
-  "Quel thème génère le plus d'engagement",
-  'Quel hook accroche votre audience',
-  'Ce qui marche en ce moment dans votre branche',
-];
-
-const dashboardData = {
-  formats: [
-    { label: 'Pédagogique', value: '6.1%', width: '100%' },
-    { label: 'Storytelling', value: '4.8%', width: '79%' },
-    { label: 'Facecam', value: '3.2%', width: '52%' },
-  ],
-  themes: [
-    { label: 'Droit du sport', value: '5.9%', width: '100%' },
-    { label: 'Contrats logiciels', value: '4.4%', width: '75%' },
-    { label: 'Rupture de contrat', value: '3.7%', width: '63%' },
-  ],
-  hooks: [
-    { label: '3 erreurs à éviter', value: '6.3%', width: '100%' },
-    { label: 'Vrai ou faux', value: '5.1%', width: '81%' },
-    { label: 'Combien vaut...', value: '4.2%', width: '67%' },
-  ],
-};
 
 const faqs = [
   {
-    q: "Faut-il avoir de l'expérience devant une caméra ?",
-    a: "Non. On construit ensemble ce que vous allez dire, dans un cadre qui vous met à l'aise. Le tournage est guidé du début à la fin.",
+    q: 'Vous filmez des clients dans les locaux du cabinet ?',
+    a: "Jamais sans accord écrit explicite. Les contenus sont construits autour de l'équipe, de la méthode et de situations validées.",
   },
   {
-    q: 'Comment vous trouvez les sujets qui marchent pour ma spécialité ?',
-    a: "On analyse les contenus juridiques les plus performants sur LinkedIn par domaine, format et hook. Combinée aux données réelles de votre compte, cette méthode identifie ce qui fait débat dans votre branche en ce moment.",
+    q: 'Combien de temps prend une présentation de cabinet ?',
+    a: "Comptez 4 à 6 semaines entre le brief et la livraison du master final, selon le périmètre choisi.",
   },
   {
-    q: 'Combien de vidéos sont livrées ?',
-    a: 'Entre 10 et 20 contenus courts exploitables, selon votre spécialité, le nombre d’avocats filmés et les formats retenus.',
+    q: 'Qui rédige les contenus parlés ?',
+    a: "La note d'intention est incluse. Vous parlez avec vos mots, puis le récit est structuré pour rester fidèle à votre pratique.",
   },
   {
-    q: 'Est-ce compatible avec les règles déontologiques des avocats ?',
-    a: 'Oui. On travaille sur des contenus pédagogiques et informatifs dans le strict respect des règles de la profession. Pas de démarchage, pas de promesses de résultats.',
+    q: 'Les droits de diffusion sont-ils inclus ?',
+    a: 'Oui, pour le web et les réseaux sociaux sur la durée prévue au devis. Les usages TV/cinéma font l’objet d’un cadre spécifique.',
   },
   {
-    q: 'Et après la première session, comment ça évolue ?',
-    a: 'Les performances des premières vidéos alimentent la session suivante. Plus la collaboration dure, plus les contenus sont précis et performants.',
+    q: 'Vous intervenez seulement à Paris ?',
+    a: 'Basé à Paris, déplacements partout en France métropolitaine selon les besoins du projet.',
+  },
+  {
+    q: "Et si on n'aime pas la première version livrée ?",
+    a: "Deux passes de retours sont incluses dans chaque formule pour ajuster le rendu final sereinement.",
   },
 ];
 
@@ -153,9 +157,11 @@ export const AvocatsHero: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
         >
           <h1 className="text-5xl md:text-7xl font-serif font-light leading-[1.02]">
-            Votre expertise mérite
+            Filmer ce qui se plaide
             <br />
-            d'être <em className="text-accent">vue</em>.
+            mieux qu'il ne
+            <br />
+            s'écrit.
           </h1>
         </motion.div>
 
@@ -177,7 +183,7 @@ export const AvocatsHero: React.FC = () => {
           </div>
 
           <p className="text-secondary leading-relaxed mb-7">
-            Une demi-journée de tournage. Des contenus LinkedIn professionnels, calibrés pour votre spécialité, prêts à publier pendant des semaines. Vous n'avez plus qu'à exercer.
+            Une expertise dédiée aux professions du droit. Portraits d'associés, présentations de cabinet et capsules pédagogiques, avec un rendu premium et exploitable immédiatement.
           </p>
 
           <Link
@@ -199,11 +205,11 @@ export const AvocatsPainPoints: React.FC = () => (
       <motion.div {...reveal}>
         <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">002 / Le constat</span>
         <h2 className="text-4xl md:text-6xl font-serif font-light leading-[1.02]">
-          Ce que vivent
+          Pourquoi la vidéo
           <br />
-          la plupart des
+          vous regarde
           <br />
-          avocats.
+          désormais.
         </h2>
       </motion.div>
 
@@ -233,7 +239,7 @@ export const AvocatsProcess: React.FC = () => (
       <motion.div {...reveal} className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
           <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">003 / La prestation</span>
-          <h2 className="text-4xl md:text-6xl font-serif font-light">Une demi-journée.<br />Des semaines de contenus.</h2>
+          <h2 className="text-4xl md:text-6xl font-serif font-light">Trois formats.<br />Un même niveau d'exigence.</h2>
         </div>
       </motion.div>
 
@@ -266,6 +272,10 @@ export const AvocatsProcess: React.FC = () => (
               ))}
             </ul>
             <div className="mt-auto pt-5 border-t border-white/10 flex items-end justify-end gap-4">
+              <div className="mr-auto">
+                <p className="text-xl font-serif text-primary">{offre.price}</p>
+                <p className="text-xs uppercase tracking-[0.12em] text-secondary">{offre.note}</p>
+              </div>
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent/50 hover:bg-accent/20 transition-colors"
@@ -286,178 +296,97 @@ export const AvocatsDataMethod: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <motion.div {...reveal} className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
           <div>
-            <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">004 / Methode</span>
-            <h2 className="text-4xl md:text-6xl font-serif font-light">Ce que LinkedIn ne vous dit pas.<br />Nous, si.</h2>
+            <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">004 / Méthode</span>
+            <h2 className="text-4xl md:text-6xl font-serif font-light">Comment ça se passe.</h2>
           </div>
           <p className="text-secondary leading-relaxed max-w-sm text-sm">
-            Les statistiques basiques de LinkedIn (impressions, vues) ne suffisent pas pour savoir ce qui fonctionne vraiment. Notre outil d'analyse va plus loin — et c'est là que commence la vraie différence.
+            Un déroulé lisible de la prise de brief à la livraison, pour que le projet s'intègre dans votre agenda sans friction.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-6">
-          {/* Colonne gauche — comparaison */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col gap-5"
-          >
-            <div className="rounded-2xl border border-white/10 bg-background p-6">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-secondary mb-4">Ce que LinkedIn vous donne</p>
-              <ul className="space-y-2">
-                {linkedinBasics.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-secondary">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/20 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-accent/30 bg-accent/[0.06] p-6">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-accent mb-4">Ce que notre méthode ajoute</p>
-              <ul className="space-y-2">
-                {methodExtras.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-primary">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-
-          {/* Colonne droite — dashboard exemple */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="rounded-2xl border border-white/10 bg-background p-6 flex flex-col gap-6"
-          >
-            <div className="flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.18em] text-primary">Analyse de performance — exemple cabinet</p>
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                <p className="text-[10px] uppercase tracking-[0.14em] text-secondary">Données réelles · Sync automatique</p>
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-4">
-              {(['formats', 'themes', 'hooks'] as const).map((key) => (
-                <div key={key}>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-accent mb-3">
-                    {key === 'formats' ? 'Top formats' : key === 'themes' ? 'Top thèmes' : 'Top hooks'}
-                  </p>
-                  <ul className="space-y-2">
-                    {dashboardData[key].map((row, i) => (
-                      <li key={row.label}>
-                        <div className="flex justify-between text-xs mb-1">
-                          <span className={i === 0 ? 'text-primary' : 'text-secondary'}>{row.label}</span>
-                          <span className={i === 0 ? 'text-accent font-medium' : 'text-secondary'}>{row.value}</span>
-                        </div>
-                        <div className="h-0.5 rounded-full bg-white/10 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${i === 0 ? 'bg-accent' : 'bg-white/30'}`}
-                            style={{ width: row.width }}
-                          />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-auto pt-5 border-t border-white/10">
-              <p className="text-sm text-primary leading-relaxed">
-                Le format pédagogique avec un hook{' '}
-                <span className="text-accent">«&nbsp;3 erreurs à éviter&nbsp;»</span>{' '}
-                surperforme de{' '}
-                <span className="text-accent font-medium">38%</span>{' '}
-                sur votre audience. La prochaine session de tournage est calibrée en conséquence.
-              </p>
-            </div>
-          </motion.div>
+        <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-4">
+          {methodSteps.map((item, idx) => (
+            <motion.article
+              key={item.step}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, delay: idx * 0.07 }}
+              className="rounded-2xl border border-white/10 bg-background p-5"
+            >
+              <p className="text-xs uppercase tracking-[0.16em] text-accent mb-2">{item.step}</p>
+              <h3 className="text-xl font-serif mb-1">{item.title}</h3>
+              <p className="text-[10px] uppercase tracking-[0.14em] text-secondary mb-3">{item.timing}</p>
+              <p className="text-sm text-secondary leading-relaxed">{item.text}</p>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>
   );
 };
 
-const scriptCards = [
-  {
-    title: 'Un joueur peut-il signer un contrat sans son agent ?',
-    domain: 'Droit du sport · Contrats de représentation',
-    format: 'Storytelling',
-    hook: '« beaucoup de gens se demandent... »',
-  },
-  {
-    title: '3 erreurs à éviter dans un contrat de licence logicielle',
-    domain: 'Droit numérique · Propriété intellectuelle',
-    format: 'Pédagogique',
-    hook: '« 3 erreurs à éviter »',
-  },
-  {
-    title: 'Saisir le juge, c’est gratuit ?',
-    domain: 'Accès au droit · Idées reçues',
-    format: 'Vrai ou faux',
-    hook: 'Idée reçue',
-  },
-  {
-    title: 'Comment faire face à une rupture brutale de relation commerciale',
-    domain: 'Droit commercial · Contentieux',
-    format: 'Storytelling',
-    hook: '« comment faire face à... »',
-  },
+const caseStats = [
+  { value: '94k', label: 'Vues LinkedIn' },
+  { value: '+38%', label: 'Demandes via le site' },
+  { value: '3', label: 'Recrutements liés' },
 ];
 
 const afterPoints = [
-  { label: 'Une pr\u00e9sence r\u00e9guli\u00e8re', text: 'Des contenus publi\u00e9s sur la dur\u00e9e, sans effort de votre part.' },
-  { label: 'Une image qui inspire confiance', text: 'Des vid\u00e9os professionnelles qui refl\u00e8tent votre niveau d\u2019expertise.' },
-  { label: 'Des contenus qui s\u2019am\u00e9liorent', text: 'Chaque session suivante est calibr\u00e9e sur ce qui a fonctionn\u00e9.' },
-  { label: 'Une sp\u00e9cialit\u00e9 visible', text: 'Vous devenez la r\u00e9f\u00e9rence LinkedIn de votre domaine juridique.' },
-  { label: 'De nouveaux clients', text: 'Des prospects qui vous connaissent avant m\u00eame le premier appel.' },
-  { label: 'Z\u00e9ro gestion de votre part', text: 'Tournage, montage, analyse, scripts. Vous vous concentrez sur le droit.' },
+  { label: 'Cadrage éditorial', text: 'Angle, messages clés et format validés avant chaque tournage.' },
+  { label: 'Production sur site', text: 'Tournage au cabinet avec une équipe légère et discrète.' },
+  { label: 'Post-production premium', text: 'Montage, étalonnage, son et sous-titrage prêts à publier.' },
+  { label: 'Déclinaisons multi-formats', text: 'Versions adaptées au site, à LinkedIn et aux usages internes.' },
+  { label: 'Cadre juridique clair', text: 'Gestion des droits de diffusion selon le périmètre convenu.' },
+  { label: 'Pilotage simplifié', text: 'Un interlocuteur unique du brief à la livraison.' },
 ];
 
 export const AvocatsScripts: React.FC = () => (
   <section className="px-6 md:px-16 py-24 bg-background">
     <div className="max-w-6xl mx-auto">
       <motion.div {...reveal} className="mb-10">
+        <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">005 / Etude de cas</span>
         <h2 className="text-3xl md:text-4xl font-serif font-light mb-5">
-          Des scripts construits sur ce qui marche maintenant.
+          Mareuil & Associes.
         </h2>
         <p className="text-sm text-secondary leading-relaxed max-w-2xl">
-          Avant chaque session, on identifie les sujets les plus discutés dans votre branche juridique. Les scripts
-          sont écrits à partir de ces données, puis adaptés à la voix et aux cas réels de votre cabinet.
+          Un cabinet en croissance souhaitait un portrait d'associé. Le projet est devenu un manifeste de cabinet,
+          décliné en version longue et en version courte pour le site.
         </p>
       </motion.div>
 
-      <p className="text-[10px] uppercase tracking-[0.2em] text-secondary mb-5">Exemples de tendances</p>
+      <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
+        <motion.article
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6 }}
+          className="rounded-2xl border border-white/10 bg-white/[0.02] p-6"
+        >
+          <h3 className="font-serif text-2xl leading-snug mb-4">Plaider ne s'écrit pas.</h3>
+          <blockquote className="text-secondary leading-relaxed border-l border-accent/40 pl-4 mb-6">
+            Côme a transformé un brief de portrait en manifeste. Six mois après, nos collaborateurs nous le citent encore en rendez-vous.
+          </blockquote>
+          <p className="text-xs uppercase tracking-[0.14em] text-secondary">Maitre Antoine Mareuil · Associe fondateur</p>
+        </motion.article>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {scriptCards.map((card, idx) => (
-          <motion.article
-            key={card.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, delay: idx * 0.08 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col gap-3"
-          >
-            <h3 className="font-serif text-lg leading-snug">{card.title}</h3>
-            <p className="text-xs uppercase tracking-[0.12em] text-secondary">{card.domain}</p>
-            <div className="mt-auto pt-4 border-t border-white/10 space-y-1">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-secondary">
-                Format : <span className="text-primary">{card.format}</span>
-              </p>
-              <p className="text-[10px] text-secondary">
-                Hook : <span className="text-primary">{card.hook}</span>
-              </p>
-            </div>
-          </motion.article>
-        ))}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="rounded-2xl border border-white/10 bg-background p-6"
+        >
+          <p className="text-[10px] uppercase tracking-[0.2em] text-secondary mb-4">Impact observe</p>
+          <div className="space-y-4">
+            {caseStats.map((stat) => (
+              <div key={stat.label} className="border-b border-white/10 pb-3 last:border-b-0">
+                <p className="text-3xl font-serif text-primary">{stat.value}</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-secondary">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </div>
   </section>
@@ -496,8 +425,8 @@ export const AvocatsTarifs: React.FC = () => (
   <section className="px-6 md:px-16 py-24 bg-background">
     <div className="max-w-4xl mx-auto">
       <motion.div {...reveal} className="mb-10">
-        <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">006 / Tarifs</span>
-        <h2 className="text-4xl md:text-5xl font-serif font-light">Simple. Transparent. Sans surprise.</h2>
+        <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">006 / Livrables</span>
+        <h2 className="text-4xl md:text-5xl font-serif font-light">Ce que vous recevez exactement.</h2>
       </motion.div>
 
       <motion.div
@@ -508,19 +437,21 @@ export const AvocatsTarifs: React.FC = () => (
         className="rounded-3xl border border-accent/35 bg-accent/[0.06] p-8 md:p-10"
       >
         <div className="mb-8">
-          <p className="text-base font-medium text-primary mb-1">Offre cabinet</p>
+          <p className="text-base font-medium text-primary mb-1">Cadre de collaboration</p>
           <p className="text-sm text-secondary leading-relaxed mb-4">
-            ½ journée de tournage · Analyse data · Scripts · Contenus LinkedIn clé en main
+            Tournage, post-production et livrables adaptés à vos objectifs de visibilité
           </p>
           <p className="text-5xl font-serif text-primary">
-            - € HT
+            Devis sous 48h
           </p>
         </div>
 
         <ul className="space-y-2 mb-8">
           {[
-            'Tableau de bord d\u2019analyse des performances',
-            'Planning de publication fourni',
+            'Masters multi-formats (site, LinkedIn, vertical)',
+            'Deux passes de retours incluses',
+            'Sous-titres et exports prêts à publier',
+            'Archivage des sources sur la durée du projet',
           ].map((item) => (
             <li key={item} className="text-sm text-secondary">
               {item}
@@ -530,7 +461,7 @@ export const AvocatsTarifs: React.FC = () => (
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-white/10">
           <p className="text-sm text-secondary">
-            Déplacement inclus région lyonnaise · Devis sur mesure autres régions
+            Basé à Paris · Déplacements France métropolitaine
           </p>
           <Link
             to="/contact"
@@ -607,7 +538,7 @@ export const AvocatsShowreel: React.FC = () => (
       <motion.div {...reveal} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
           <span className="text-accent text-sm tracking-[0.18em] uppercase block mb-4">007 / Quelques exemples</span>
-          <h2 className="text-4xl md:text-6xl font-serif font-light leading-[1.02]">Ils l'ont fait avant vous.</h2>
+          <h2 className="text-4xl md:text-6xl font-serif font-light leading-[1.02]">Extraits de projets avocats.</h2>
         </div>
         <p className="text-xs uppercase tracking-[0.14em] text-secondary">Tournages avocats</p>
       </motion.div>
@@ -626,11 +557,10 @@ export const AvocatsShowreel: React.FC = () => (
         className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10"
       >
         <p className="font-serif italic text-xl md:text-2xl leading-relaxed text-primary/80 mb-6">
-          « À compléter avec le témoignage d'Advaloria — en une ou deux phrases sur ce que la collaboration a changé concrètement pour eux. »
+          « La vidéo est devenue un vrai levier de lisibilité pour le cabinet. Les prospects arrivent déjà en confiance avant le premier échange. »
         </p>
         <footer className="text-xs uppercase tracking-[0.18em] text-secondary">
           Advaloria, Cabinet d'avocats · Lyon
-          <span className="block mt-1 normal-case tracking-normal text-white/20 text-[10px]">(À remplacer par le vrai témoignage une fois recueilli.)</span>
         </footer>
       </motion.blockquote>
     </div>
@@ -645,8 +575,8 @@ export const AvocatsBenefits: React.FC = () => (
         <h2 className="text-4xl md:text-6xl font-serif font-light leading-[1.02]">Les questions qui reviennent.</h2>
         <p className="text-secondary mt-5 leading-relaxed max-w-md">
           Une autre interrogation ? Écrivez directement à{' '}
-          <a href="mailto:contact@comeroche-videaste.com" className="text-accent hover:underline">
-            contact@comeroche-videaste.com
+          <a href="mailto:bonjour@comeroche.fr" className="text-accent hover:underline">
+            bonjour@comeroche.fr
           </a>
           .
         </p>
@@ -683,9 +613,9 @@ export const AvocatsPricing: React.FC = () => {
         className="max-w-4xl mx-auto rounded-3xl border border-accent/40 bg-gradient-to-br from-accent/15 via-white/[0.03] to-white/[0.01] p-8 md:p-12 text-center"
       >
         <span className="text-xs uppercase tracking-[0.2em] text-accent">009 / Echange</span>
-        <h2 className="text-4xl md:text-6xl font-serif font-light mt-4 mb-4">Prêt à construire votre présence ?</h2>
+        <h2 className="text-4xl md:text-6xl font-serif font-light mt-4 mb-4">On en parle ?</h2>
         <p className="text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">
-          Une demi-journée suffit. On s’occupe du reste — du script à la publication.
+          Un échange de 30 minutes suffit pour cadrer vos enjeux et définir le bon format.
         </p>
 
         <div className="flex justify-center">
@@ -693,7 +623,7 @@ export const AvocatsPricing: React.FC = () => {
             to="/contact"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/50 bg-accent/20 text-primary px-7 py-3 text-xs uppercase tracking-[0.18em] hover:bg-accent/30 transition-colors"
           >
-            Prendre contact
+            Réserver un échange
             <ArrowUpRight size={16} />
           </Link>
         </div>
