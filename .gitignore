@@ -26,3 +26,4 @@ dist-ssr
 public/videos/
 vidéos/
 exports/*/videos/
+exports/*.zip
