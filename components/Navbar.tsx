@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const Navbar: React.FC = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [hoveredLetterDesktop, setHoveredLetterDesktop] = useState<number | null>(null);
-  const [hoveredLetterMobile, setHoveredLetterMobile] = useState<number | null>(null);
 
   const links = [
     { name: 'Projets', path: '/work' },
@@ -16,29 +15,18 @@ const Navbar: React.FC = () => {
     { name: 'Contact', path: '/contact' },
   ];
 
+  const logo = (
+    <BrandLogo
+      variant="navbar"
+      sizeClassName="w-[88px] sm:w-[92px] md:w-[96px] lg:w-[102px]"
+      className="opacity-95"
+    />
+  );
+
   return (
     <nav className="fixed top-0 left-0 w-full z-40 px-6 py-6 md:px-12 text-primary relative">
       <div className="flex justify-between items-center md:hidden">
-        <Link to="/" className="text-xl font-bold tracking-widest font-serif group inline-block">
-          {"Côme Roche".split('').map((char, index) => (
-            <motion.span
-              key={index}
-              className="inline-block"
-              onHoverStart={() => setHoveredLetterMobile(index)}
-              onHoverEnd={() => setHoveredLetterMobile(null)}
-              animate={{
-                color: hoveredLetterMobile !== null && hoveredLetterMobile !== index ? "#0040ff" : "#F2F2F0"
-              }}
-              whileHover={{ 
-                rotateY: 360,
-                transition: { duration: 0.6, ease: "easeInOut" }
-              }}
-              style={{ display: 'inline-block', transformStyle: 'preserve-3d' }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </motion.span>
-          ))}
-        </Link>
+        {logo}
         
         {/* Mobile Menu Button */}
         <button
@@ -57,26 +45,7 @@ const Navbar: React.FC = () => {
 
       {/* Desktop Menu */}
       <div className="hidden md:flex md:items-center w-full md:relative">
-        <Link to="/" className="text-xl font-bold tracking-widest font-serif group inline-block">
-          {"Côme Roche".split('').map((char, index) => (
-            <motion.span
-              key={index}
-              className="inline-block"
-              onHoverStart={() => setHoveredLetterDesktop(index)}
-              onHoverEnd={() => setHoveredLetterDesktop(null)}
-              animate={{
-                color: hoveredLetterDesktop !== null && hoveredLetterDesktop !== index ? "#0040ff" : "#F2F2F0"
-              }}
-              whileHover={{ 
-                rotateY: 360,
-                transition: { duration: 0.6, ease: "easeInOut" }
-              }}
-              style={{ display: 'inline-block', transformStyle: 'preserve-3d' }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </motion.span>
-          ))}
-        </Link>
+        {logo}
         
         <div className="md:absolute md:left-1/2 md:transform md:-translate-x-1/2 flex gap-16 lg:gap-24">
           {links.map((link) => (

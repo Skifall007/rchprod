@@ -11,6 +11,7 @@ import {
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Menu, Play, X, ChevronDown } from 'lucide-react';
 import AnimatedText from '../components/AnimatedText';
+import BrandLogo from '../components/BrandLogo';
 import { projects as fallbackProjects, testimonials as fallbackTestimonials } from '../data/mockData';
 import { fetchProjects, fetchTestimonials } from '../data/supabaseData';
 import { Project, Testimonial } from '../types';
@@ -600,13 +601,99 @@ const TatianeVideoCard: React.FC<{ project: { slug: string; title: string; clien
   );
 };
 
+const CouturiereVideoCard: React.FC<{ project: { slug: string; title: string; client: string; category: string; year: string }; revealEase: [number, number, number, number] }> = ({ project }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hovered, setHovered] = useState(false);
+
+  const handleMouseEnter = () => {
+    setHovered(true);
+    videoRef.current?.pause();
+  };
+  const handleMouseLeave = () => {
+    setHovered(false);
+    videoRef.current?.play();
+  };
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay: 0.05 }}
+      className="group"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <Link to={`/project/${project.slug}`}>
+        <div className="relative overflow-hidden rounded-xl bg-surface aspect-video">
+          <motion.video
+            ref={videoRef}
+            src="/videos/couturiere-hero.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            animate={{ scale: hovered ? 1.03 : 1 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            animate={{ opacity: hovered ? 1 : 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 55%, transparent 100%)' }}
+          />
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            animate={{ opacity: hovered ? 1 : 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            style={{ background: 'radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0,0,0,0.30) 100%)' }}
+          />
+          <motion.div
+            className="absolute top-4 left-4"
+            animate={{ opacity: hovered ? 0 : 1 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+          >
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/60">{project.client} · {project.category}</span>
+          </motion.div>
+          <motion.div
+            className="absolute bottom-4 left-4 right-4 flex justify-between items-end"
+            animate={{ opacity: hovered ? 0 : 1 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+          >
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/40">TC 00:00:58:00</span>
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/40">07</span>
+          </motion.div>
+          <motion.div
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+            animate={{ opacity: hovered ? 1 : 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <motion.span
+              animate={hovered ? { scale: 1, y: 0 } : { scale: 0.72, y: 10 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="w-16 h-16 rounded-full border border-white/50 bg-black/20 backdrop-blur-md flex items-center justify-center shadow-[0_0_40px_rgba(255,255,255,0.12)]"
+            >
+              <Play size={20} className="text-white ml-0.5" />
+            </motion.span>
+          </motion.div>
+        </div>
+        <div className="mt-4">
+          <h3 className="font-serif text-xl lg:text-2xl font-light leading-snug text-primary group-hover:text-accent transition-colors duration-300">{project.title}.</h3>
+          <div className="mt-2 flex items-center gap-3 text-[11px] uppercase tracking-[0.14em] text-secondary">
+            <span>{project.client}</span><span className="text-white/20">·</span><span>{project.category}</span><span className="text-white/20">·</span><span>{project.year}</span>
+          </div>
+        </div>
+      </Link>
+    </motion.article>
+  );
+};
+
 const Home: React.FC = () => {
   const heroRevealDelay = 0.9;
   const heroRevealEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [hoveredLetterDesktop, setHoveredLetterDesktop] = useState<number | null>(null);
-  const [hoveredLetterMobile, setHoveredLetterMobile] = useState<number | null>(null);
   const [activeLatestProjectIndex, setActiveLatestProjectIndex] = useState<number | null>(0);
   const [latestVideoReady, setLatestVideoReady] = useState<Record<string, boolean>>({});
   const [projectsData, setProjectsData] = useState<Project[]>(fallbackProjects);
@@ -643,6 +730,14 @@ const Home: React.FC = () => {
     { name: 'A propos', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];
+
+  const heroNavbarLogo = (
+    <BrandLogo
+      variant="hero"
+      sizeClassName="w-[96px] md:w-[108px] lg:w-[118px]"
+      className="drop-shadow-lg"
+    />
+  );
 
   const clientLogos: ClientLogo[] = [
     { src: '/images/logo-deschamps-uniforme.png', alt: 'Deschamps', keepOriginalColor: true },
@@ -920,26 +1015,7 @@ const Home: React.FC = () => {
             transition={{ duration: 0.75, delay: heroRevealDelay + 0.1, ease: heroRevealEase }}
           >
             {/* Desktop Navbar */}
-            <div className="hidden md:flex items-center justify-between w-full">
-              <Link to="/" className="text-lg md:text-xl font-bold tracking-widest font-serif drop-shadow-lg group inline-block">
-                {"Côme Roche".split('').map((char, index) => (
-                  <motion.span
-                    key={index}
-                    className="inline-block"
-                    onHoverStart={() => setHoveredLetterDesktop(index)}
-                    onHoverEnd={() => setHoveredLetterDesktop(null)}
-                    animate={{
-                      color: hoveredLetterDesktop !== null && hoveredLetterDesktop !== index ? "#0040ff" : "#ffffff"
-                    }}
-                    whileHover={{ 
-                      rotateY: 360,
-                      transition: { duration: 0.6, ease: "easeInOut" }
-                    }}
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </motion.span>
-                ))}
-              </Link>
+            <div className="hidden md:flex items-center justify-end w-full">
               <div className="flex gap-12 lg:gap-16">
                 {navLinks.map((link) => (
                   <div key={link.name} className="relative group overflow-hidden">
@@ -953,27 +1029,7 @@ const Home: React.FC = () => {
             </div>
 
             {/* Mobile Navbar */}
-            <div className="flex md:hidden justify-between items-center w-full">
-              <Link to="/" className="text-lg font-bold tracking-widest font-serif drop-shadow-lg group inline-block">
-                {"Côme Roche".split('').map((char, index) => (
-                  <motion.span
-                    key={index}
-                    onHoverStart={() => setHoveredLetterMobile(index)}
-                    onHoverEnd={() => setHoveredLetterMobile(null)}
-                    animate={{
-                      color: hoveredLetterMobile !== null && hoveredLetterMobile !== index ? "#0040ff" : "#ffffff"
-                    }}
-                    whileHover={{ 
-                      rotateY: 360,
-                      transition: { duration: 0.6, ease: "easeInOut" }
-                    }}
-                    style={{ display: 'inline-block', transformStyle: 'preserve-3d' }}
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </motion.span>
-                ))}
-              </Link>
-              
+            <div className="flex md:hidden justify-end items-center w-full">
               <button
                 className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider border border-white/50 px-3 py-2 rounded hover:border-white transition-colors drop-shadow-lg"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -1015,7 +1071,7 @@ const Home: React.FC = () => {
           </motion.nav>
 
           {/* Main Content - Left Aligned, Vertically Centered */}
-          <div className="absolute inset-0 flex items-center pl-8 md:pl-12 lg:pl-14" style={{ zIndex: 10 }}>
+          <div className="absolute inset-0 flex items-center md:items-start md:pt-40 lg:pt-52 pl-8 md:pl-12 lg:pl-14" style={{ zIndex: 10 }}>
             <motion.div
               className="max-w-[520px]"
               style={{ y: heroContentY }}
@@ -1023,37 +1079,36 @@ const Home: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1.0, delay: heroRevealDelay + 0.22, ease: heroRevealEase }}
             >
+              {/* Main Logo */}
+              <motion.img
+                src="/images/LOGO-BLANC-COMPLET.png"
+                alt="RCH Production"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: heroRevealDelay + 0.3, duration: 0.9, ease: heroRevealEase }}
+                className="w-full max-w-[220px] sm:max-w-[260px] md:max-w-[310px] lg:max-w-[360px] h-auto -my-3 md:-my-4 -ml-7 md:-ml-8"
+              />
+
               {/* Main Title */}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-[1] mb-6 md:mb-8 text-white uppercase">
-                <AnimatedText text="RÉALISATEUR DE" delay={heroRevealDelay + 0.3} className="text-white" trigger="load" />
-                <br />
-                <AnimatedText text="RÉCITS VISUELS" delay={heroRevealDelay + 0.5} className="text-white" trigger="load" />
+              <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-serif font-bold leading-[1] mb-1 md:mb-2 text-white uppercase">
+                <AnimatedText text="RÉALISATEUR DE" delay={heroRevealDelay + 0.5} className="text-white" trigger="load" />
+                <AnimatedText text="RÉCITS VISUELS" delay={heroRevealDelay + 0.6} className="text-white" trigger="load" />
               </h1>
 
-              {/* Description Paragraph */}
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: heroRevealDelay + 0.7, duration: 0.7, ease: heroRevealEase }}
-                className="text-base md:text-lg font-light text-white leading-relaxed mb-8 md:mb-10 max-w-lg"
-              >
-                J'aide les marques à se rendre évidentes, crédibles et désirables
-              </motion.p>
-
-              {/* CTA Button */}
+              {/* CTA Button — centered visually under the title on desktop via negative left margin */}
               <motion.div
-                className="inline-block rounded-full"
+                className="inline-block md:block md:w-fit rounded-full md:ml-[25px] lg:ml-[20px]"
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{
                   opacity: 1,
                   scale: [0.94, 1.03, 1],
                 }}
-                transition={{ delay: heroRevealDelay + 1, duration: 0.9, ease: heroRevealEase }}
+                transition={{ delay: heroRevealDelay + 0.6, duration: 0.9, ease: heroRevealEase }}
                 whileHover={{ scale: 1.03 }}
               >
                 <Link
                   to="/work"
-                  className="inline-flex items-center justify-center border border-blue-700 text-blue-700 px-8 md:px-10 py-3 md:py-4 uppercase tracking-widest text-xs font-medium hover:bg-blue-700 hover:text-white transition-all duration-300 rounded-full"
+                  className="inline-flex items-center justify-center border border-blue-700 text-blue-700 px-6 md:px-8 py-2 md:py-3 uppercase tracking-widest text-[10px] md:text-xs font-medium hover:bg-white hover:text-blue-700 hover:border-white transition-all duration-300 rounded-full"
                 >
                   Voir le showreel
                 </Link>
@@ -1091,8 +1146,8 @@ const Home: React.FC = () => {
             className="max-w-2xl lg:max-w-3xl"
           >
             <motion.h2
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="font-serif italic text-4xl md:text-5xl lg:text-6xl text-primary leading-none tracking-tight mb-5"
@@ -1105,9 +1160,9 @@ const Home: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base md:text-lg text-primary/78 leading-relaxed max-w-xl"
+              className="text-base md:text-lg text-primary/78 leading-relaxed"
             >
-              J'allie le plaisir de la création et le sens du contact pour offrir à votre image de marque la visibilité et l'authenticité qu'elle mérite.
+              Production vidéo<br />De la stratégie à l'image
             </motion.p>
           </motion.div>
         </motion.div>
@@ -1158,9 +1213,10 @@ const Home: React.FC = () => {
       {/* Nos réalisations - Featured Work Grid */}
       <section
         ref={latestSectionRef}
-        className="bg-background px-6 md:px-12 lg:px-16 py-24 md:py-32"
+        className="bg-background px-6 md:px-12 lg:px-16 py-24 md:py-32 relative overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto">
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_10%_10%,rgba(0,64,255,0.18),transparent_45%),radial-gradient(circle_at_80%_20%,rgba(0,64,255,0.08),transparent_40%)]" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1175,7 +1231,7 @@ const Home: React.FC = () => {
               </h2>
             </div>
             <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
-              <span className="text-xs uppercase tracking-[0.14em] text-secondary">2022 — 2024</span>
+              <span className="text-xs uppercase tracking-[0.14em] text-secondary">2022 — 2026</span>
               <span className="text-xs uppercase tracking-[0.14em] text-secondary">{projectsData.length} projets en portfolio</span>
               <Link
                 to="/work"
@@ -1186,12 +1242,19 @@ const Home: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Row 1: landscape + portrait */}
+          {/* Row 1: (landscape + landscape stacked) + portrait */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 mb-4 lg:mb-5">
-            {/* Card 1 - landscape Odres vidéo */}
-            {projectsData[0] && (
-              <OdresVideoCard project={projectsData[0]} revealEase={heroRevealEase} />
-            )}
+            {/* Left column: Odres + new project stacked */}
+            <div className="flex flex-col gap-4 lg:gap-5">
+              {/* Card 1 - landscape Odres vidéo */}
+              {projectsData[0] && (
+                <OdresVideoCard project={projectsData[0]} revealEase={heroRevealEase} />
+              )}
+              {/* Card 1b - landscape Couturière vidéo (slot ajouté) */}
+              {projectsData[6] && (
+                <CouturiereVideoCard project={projectsData[6]} revealEase={heroRevealEase} />
+              )}
+            </div>
             {/* Card 2 - portrait Morgan Kirch vidéo */}
             {projectsData[1] && (
               <MorganKirchVideoCard project={projectsData[1]} revealEase={heroRevealEase} />
@@ -1358,10 +1421,10 @@ const Home: React.FC = () => {
                 className="mt-10"
               >
                 <Link
-                  to="/services"
+                  to="/contact"
                   className="inline-flex items-center gap-2 text-blue-700 text-sm uppercase tracking-widest font-medium border-b-2 border-blue-700 pb-1 hover:text-blue-800 hover:border-blue-800 transition-colors"
                 >
-                  Découvrir nos services <span>→</span>
+                  Me contacter <span>→</span>
                 </Link>
               </motion.div>
             </motion.div>
@@ -1397,8 +1460,10 @@ const Home: React.FC = () => {
       {/* Testimonials - Premium Webflow-style Section with Horizontal Scroll */}
       <section
         ref={feedbackSectionRef}
-        className="relative py-32 overflow-hidden feedback-section bg-gradient-to-br from-blue-700 via-blue-700 to-blue-800"
+        className="relative py-32 overflow-hidden feedback-section bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/images/business-card-bg.jpg')" }}
       >
+        <div className="absolute inset-0 bg-black/40 pointer-events-none" />
         <motion.div
           className="max-w-7xl mx-auto relative z-10 px-6 md:px-12"
           initial={{ opacity: 0, y: 36 }}

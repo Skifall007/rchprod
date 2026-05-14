@@ -1,4 +1,12 @@
 /* Global Styles */
+@font-face {
+  font-family: 'Mister London Sans';
+  src: url('/fonts/Mister-London-Sans.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -13,9 +21,16 @@ html, body {
 body {
   background-color: #050505;
   color: #F2F2F0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Mister London Sans', 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-sans,
+.font-serif {
+  font-family: 'Mister London Sans', 'Inter', sans-serif !important;
 }
 
 /* Video optimization for autoplay - CRITICAL for compatibility */
@@ -66,6 +81,176 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   video {
     animation-play-state: running;
+  }
+}
+
+.brand-logo {
+  transition: filter 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-logo__frame {
+  isolation: isolate;
+  overflow: hidden;
+  transform-origin: center;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-logo__base,
+.brand-logo__fill {
+  image-rendering: auto;
+  transition-property: clip-path, opacity;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path, opacity;
+}
+
+.brand-logo__base {
+  clip-path: inset(0 0 0 0);
+  transition-duration: 980ms;
+}
+
+.brand-logo__fill {
+  clip-path: inset(0 100% 0 0);
+  opacity: 1;
+  transition-duration: 880ms;
+}
+
+.brand-logo__fill--brand {
+  display: block;
+  background-color: #0040ff;
+  -webkit-mask-image: url('/images/LOGO-BLANC-COMPLET.png');
+  mask-image: url('/images/LOGO-BLANC-COMPLET.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
+
+.brand-logo--navbar {
+  opacity: 0.955;
+  transition-duration: 820ms;
+}
+
+.brand-logo--navbar .brand-logo__frame {
+  transition-duration: 820ms;
+}
+
+.brand-logo--navbar .brand-logo__base {
+  transition-duration: 980ms;
+}
+
+.brand-logo--navbar .brand-logo__fill {
+  transition-duration: 1020ms;
+}
+
+.brand-logo--hero .brand-logo__base {
+  transition-duration: 980ms;
+}
+
+.brand-logo--hero .brand-logo__fill {
+  transition-duration: 880ms;
+}
+
+@media (hover: hover) {
+  .brand-logo:hover,
+  .brand-logo:focus-visible {
+    filter: none;
+  }
+
+  .brand-logo:hover .brand-logo__frame,
+  .brand-logo:focus-visible .brand-logo__frame {
+    transform: scale(0.982);
+  }
+
+  .brand-logo--navbar:hover .brand-logo__frame,
+  .brand-logo--navbar:focus-visible .brand-logo__frame {
+    transform: translateY(-0.5px) scale(0.992);
+  }
+
+  .brand-logo--navbar:hover,
+  .brand-logo--navbar:focus-visible {
+    opacity: 1;
+  }
+
+  .brand-logo--hero:hover .brand-logo__frame,
+  .brand-logo--hero:focus-visible .brand-logo__frame {
+    transform: scale(0.982);
+  }
+
+  .brand-logo__base {
+    transition-duration: 820ms;
+  }
+
+  .brand-logo__fill {
+    transition-duration: 1150ms;
+    transition-delay: 0ms;
+  }
+
+  .brand-logo--navbar .brand-logo__base {
+    transition-duration: 800ms;
+  }
+
+  .brand-logo--navbar .brand-logo__fill {
+    transition-duration: 960ms;
+  }
+
+  .brand-logo--hero .brand-logo__base {
+    transition-duration: 820ms;
+  }
+
+  .brand-logo--hero .brand-logo__fill {
+    transition-duration: 1150ms;
+  }
+
+  .brand-logo:hover .brand-logo__fill,
+  .brand-logo:focus-visible .brand-logo__fill {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .brand-logo__frame {
+    transition-duration: 200ms;
+  }
+
+  .brand-logo__base,
+  .brand-logo__fill {
+    clip-path: none;
+    transition-property: opacity;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+  }
+
+  .brand-logo__fill {
+    opacity: 0;
+  }
+
+  .brand-logo:hover .brand-logo__fill,
+  .brand-logo:focus-visible .brand-logo__fill {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .brand-logo,
+  .brand-logo__frame {
+    transition: none;
+  }
+
+  .brand-logo__base,
+  .brand-logo__fill {
+    clip-path: none;
+    transition: none;
+    filter: none;
+  }
+
+  .brand-logo__fill {
+    opacity: 0;
   }
 }
 
